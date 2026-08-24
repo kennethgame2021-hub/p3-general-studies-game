@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小三常識科學習遊戲</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:linear-gradient(170deg,#d0ecff,#e8dcff 60%,#ffe4f0);color:#33365e;min-height:100vh}
+#app{max-width:900px;margin:0 auto;padding:14px 14px 60px}
+.screen{display:none;animation:fade .25s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.tb-btn{background:#fff;border:2px solid #d8ccff;border-radius:14px;padding:8px 14px;font-size:.95rem;cursor:pointer;color:#33365e;font-family:inherit;font-weight:700}
+.tb-btn:hover{background:#f1ebff}
+.tb-title{font-size:1rem;font-weight:800;text-align:center;flex:1}
+.scoreline{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.score{background:#fff;border-radius:14px;padding:8px 18px;font-weight:800;border:2px solid #d8ccff}
+.score.p0{border-color:#4d96ff}
+.score.p1{border-color:#ff8fab}
+.hero{background:linear-gradient(120deg,#06d6a0,#00b4d8);color:#fff;border-radius:24px;padding:26px 22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(6,214,160,.25)}
+.hero h1{font-size:1.8rem;margin-bottom:6px}
+.hero p{opacity:.93;font-size:1rem;line-height:1.7}
+.modes{display:flex;gap:12px;margin:14px 0}
+.mode-btn{flex:1;background:#fff;border:3px solid #d8ccff;border-radius:18px;padding:16px;text-align:center;font-size:1.2rem;font-weight:800;cursor:pointer;font-family:inherit}
+.mode-btn.sel{border-color:#06d6a0;background:#e9fbf7;box-shadow:0 4px 12px rgba(6,214,160,.2)}
+.mode-btn small{display:block;font-size:.8rem;color:#7a7fae;font-weight:600;margin-top:4px}
+.name-row{display:flex;gap:12px;margin-bottom:14px}
+.name-box{flex:1}
+.name-box label{font-weight:700;font-size:.9rem;display:block;margin-bottom:4px}
+.name-box input{width:100%;padding:10px;border:2px solid #d8ccff;border-radius:12px;font-size:1.05rem;font-family:inherit;background:#fff}
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.unit-card{background:#fff;border-radius:22px;padding:18px;cursor:pointer;border:3px solid transparent;box-shadow:0 6px 18px rgba(90,90,160,.12);transition:.15s}
+.unit-card:hover{transform:translateY(-3px)}
+.unit-card .u-num{font-size:.85rem;font-weight:800;color:#fff;display:inline-block;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.unit-card h3{font-size:1.22rem;margin-bottom:4px}
+.unit-card .u-tag{color:#7a7fae;font-size:.88rem;margin-bottom:12px;line-height:1.5}
+.ustars{font-size:1.25rem;letter-spacing:3px}
+.ustars .off{color:#e3e0f5}
+.uc1{border-color:#ffd1de}.uc1 .u-num{background:#ff8fab}
+.uc2{border-color:#b8f0e4}.uc2 .u-num{background:#06d6a0}
+.uc3{border-color:#ffe3a8}.uc3 .u-num{background:#ffb703}
+.uc4{border-color:#c3ddff}.uc4 .u-num{background:#4d96ff}
+.uc5{border-color:#dcc9ff}.uc5 .u-num{background:#9b5de5}
+.uc6{border-color:#b5e6f0}.uc6 .u-num{background:#00b4d8}
+.ucm{border-color:#e3ccff}.ucm .u-num{background:#845ef7}
+.btn{display:inline-block;border:none;border-radius:16px;padding:14px 26px;font-size:1.12rem;font-weight:800;cursor:pointer;color:#fff;font-family:inherit;transition:.15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-primary{background:linear-gradient(120deg,#06d6a0,#00b4d8)}
+.btn-gold{background:linear-gradient(120deg,#ffb703,#ff8c42)}
+.btn-ghost{background:#fff;color:#33365e;border:2px solid #d8ccff}
+.btn-green{background:#06d6a0}
+.btn-red{background:#ef476f}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 18px rgba(90,90,160,.12);margin-bottom:14px}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.qcount{font-weight:800;color:#7a7fae;font-size:1rem}
+.qtags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:999px;background:#f1ebff;color:#6c5ce7}
+.tag.t2{background:#fff3d6;color:#b07d00}
+.tag.t3{background:#e9fbf7;color:#0b7d6f}
+.qtext{font-size:1.32rem;line-height:1.75;font-weight:700;margin:6px 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:3px solid #ddd6ff;border-radius:16px;padding:13px 16px;margin:9px 0;font-size:1.12rem;cursor:pointer;font-family:inherit;color:#33365e;transition:.12s}
+.opt:hover{border-color:#06d6a0;transform:translateY(-1px)}
+.opt .ltag{background:#eeeaff;color:#6c5ce7;font-weight:900;min-width:34px;text-align:center;border-radius:10px;padding:4px 0;font-size:1rem;flex-shrink:0}
+.opt.correct{border-color:#06d6a0;background:#e9fbf7}
+.opt.correct .ltag{background:#06d6a0;color:#fff}
+.opt.wrong{border-color:#ef476f;background:#ffe9ef}
+.opt.wrong .ltag{background:#ef476f;color:#fff}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:16px;border-radius:16px;padding:14px 16px;font-size:1.03rem;line-height:1.75;font-weight:600}
+.fb.show{display:block;animation:fade .2s}
+.fb.ok{background:#e9fbf7;border:2px solid #06d6a0;color:#0b6e62}
+.fb.bad{background:#ffe9ef;border:2px solid #ef476f;color:#a0244a}
+.fb .fb-title{font-weight:900;font-size:1.15rem;margin-bottom:4px}
+.next-row{margin-top:14px;text-align:right}
+.blank{display:inline-block;min-width:110px;text-align:center;border-bottom:3px solid #06d6a0;font-weight:900;color:#06d6a0;margin:0 4px}
+.heart{color:#ef476f;font-size:1.25rem}
+.turnbar{background:#fff;border-radius:16px;padding:10px 16px;margin-bottom:12px;font-weight:900;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center;border:3px solid #d8ccff}
+.turnbar.p0{border-color:#4d96ff;background:#e8f2ff}
+.turnbar.p1{border-color:#ff8fab;background:#fff0f4}
+.round-banner{background:#06d6a0;color:#fff;border-radius:16px;padding:12px 18px;font-weight:900;font-size:1.15rem;margin-bottom:12px;text-align:center}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.flash .f-t{font-size:1.45rem;font-weight:900;margin-bottom:10px}
+.flash .f-d{font-size:1.13rem;line-height:1.9}
+.fnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.fnav .fcount{font-weight:800;color:#7a7fae}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcol-title{font-weight:800;margin-bottom:8px;color:#7a7fae;font-size:.95rem;text-align:center}
+.mitem{border:3px solid #ddd6ff;background:#fff;border-radius:16px;padding:12px 10px;text-align:center;font-size:1rem;font-weight:700;cursor:pointer;line-height:1.5;margin:6px 0;font-family:inherit;color:#33365e;transition:.12s}
+.mitem:hover{border-color:#06d6a0}
+.mitem.sel{border-color:#ff8c42;background:#fff3d6}
+.mitem.done{border-color:#06d6a0;background:#e9fbf7;cursor:default}
+.mitem.shake{animation:shake .4s}
+.oitem{border:3px solid #ddd6ff;background:#fff;border-radius:16px;padding:14px;font-size:1.1rem;font-weight:700;cursor:pointer;margin:9px 0;text-align:center;font-family:inherit;color:#33365e}
+.oitem.done{border-color:#06d6a0;background:#e9fbf7;cursor:default}
+.oitem .num{display:inline-block;background:#06d6a0;color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;margin-right:8px;font-weight:900}
+.oitem.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.result-hero{text-align:center;padding:26px 16px}
+.bigscore{font-size:3.2rem;font-weight:900;margin:6px 0}
+.rstars{font-size:2.6rem;letter-spacing:8px;margin:14px 0}
+.rstars .got{color:#ffb703}
+.rstars .no{color:#e3e0f5}
+.rmsg{font-size:1.25rem;font-weight:800;margin:8px 0}
+.rsub{color:#7a7fae;font-weight:700;line-height:1.7}
+.rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.star-table{width:100%;border-collapse:collapse}
+.star-table th,.star-table td{border-bottom:2px solid #eeeaff;padding:12px;text-align:center;font-size:1rem}
+.star-table th{color:#7a7fae}
+.star-table .ttl{font-weight:900;font-size:1.1rem}
+.reward{background:#fff7e0;border:2px solid #ffd76b;border-radius:16px;padding:12px 16px;margin-top:14px;line-height:1.9;font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(40,40,80,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.obox{background:#fff;border-radius:24px;padding:26px;text-align:center;max-width:420px;width:100%}
+.obox h2{margin-bottom:8px}
+.obox p{color:#7a7fae;font-weight:700;margin-bottom:16px;line-height:1.7}
+.conf{position:fixed;top:-20px;z-index:200;border-radius:3px;animation-name:fall;animation-timing-function:linear;animation-fill-mode:forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.hint{background:#f1ebff;border-radius:14px;padding:10px 14px;color:#6c5ce7;font-weight:700;margin-top:10px;font-size:.95rem;line-height:1.6}
+.footer-note{margin-top:20px;color:#7a7fae;font-size:.88rem;line-height:1.8;text-align:center}
+.small-btn{background:none;border:none;color:#7a7fae;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:.9rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="lockScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;z-index:9999">
+  <div style="background:#fff;border-radius:24px;padding:40px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:360px;width:90%">
+    <div style="font-size:3rem;margin-bottom:10px">🔒</div>
+    <h2 style="margin-bottom:8px;color:#33365e">請輸入密碼</h2>
+    <p style="color:#7a7fae;margin-bottom:20px;font-size:.9rem">請向家長索取密碼</p>
+    <input type="password" id="pwdInput" placeholder="密碼" style="width:100%;padding:14px;border:3px solid #ddd6ff;border-radius:14px;font-size:1.2rem;text-align:center;font-family:inherit;margin-bottom:14px;box-sizing:border-box">
+    <div id="pwdErr" style="color:#ef476f;font-weight:700;margin-bottom:10px;display:none">密碼不正確，請再試一次</div>
+    <button id="pwdBtn" style="width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(120deg,#9b5de5,#ff8fab);color:#fff;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:inherit">確認</button>
+  </div>
+</div>
+<div id="app" style="display:none">
+<div class="topbar">
+  <button class="tb-btn" id="backBtn" onclick="goHome()">&#8592; 主頁</button>
+  <div class="tb-title" id="tbTitle">小三常識科學習遊戲</div>
+  <button class="tb-btn" id="soundBtn" onclick="toggleSound()">聲音：開</button>
+</div>
+<div id="scoreline" class="scoreline"></div>
+
+<div id="screen-home" class="screen">
+  <div class="hero">
+    <h1>小三常識科學習遊戲</h1>
+    <p>親子溫習 &#9733; 六個單元 + 模擬小測<br>涵蓋健康、社區、環境、科學、香港文化、安全與公民。</p>
+  </div>
+  <div class="card">
+    <div class="modes">
+      <div class="mode-btn" id="modeSingle" onclick="setMode('single')">單人模式<small>自己挑戰，收集星星</small></div>
+      <div class="mode-btn" id="modeTwo" onclick="setMode('two')">親子對戰<small>家長與孩子輪流出戰</small></div>
+    </div>
+    <div class="name-row" id="nameRow">
+      <div class="name-box"><label>玩家一（家長）</label><input id="name1" value="爸爸" oninput="saveNames()"></div>
+      <div class="name-box"><label>玩家二（孩子）</label><input id="name2" value="孩子" oninput="saveNames()"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-weight:800">星星總數：<span id="totalStars" style="color:#ff8c42;font-size:1.3rem">0</span> / 9</span>
+      <button class="btn btn-gold" style="padding:10px 18px;font-size:1rem" onclick="showStars()">星星總成績表</button>
+      <button class="small-btn" onclick="resetAll()">重設全部進度</button>
+    </div>
+  </div>
+  <div class="unit-grid" id="unitGrid"></div>
+  <div class="footer-note">玩法：先看「溫習小錦囊」，再答題。答錯時會顯示解說，溫故知新！<br>每完成一單元獲 1 顆星；模擬小測按分數換星。</div>
+</div>
+
+<div id="screen-review" class="screen">
+  <div class="round-banner">溫習小錦囊（先讀一讀，再出戰！）</div>
+  <div class="card flash" id="flashCard"></div>
+  <div class="fnav">
+    <button class="btn btn-ghost" onclick="revNav(-1)">上一張</button>
+    <span class="fcount" id="revCount">1 / 1</span>
+    <button class="btn btn-ghost" onclick="revNav(1)">下一張</button>
+  </div>
+  <div class="next-row"><button class="btn btn-primary" onclick="startRounds()">開始答題！</button></div>
+</div>
+
+<div id="screen-quiz" class="screen"></div>
+<div id="screen-match" class="screen"></div>
+<div id="screen-order" class="screen"></div>
+
+<div id="screen-result" class="screen">
+  <div class="card result-hero" id="resultBox"></div>
+</div>
+
+<div id="screen-stars" class="screen">
+  <div class="card">
+    <h2 style="margin-bottom:14px">星星總成績表</h2>
+    <table class="star-table" id="starTable"></table>
+    <div class="reward" id="rewardBox"></div>
+    <div class="next-row"><button class="btn btn-primary" onclick="goHome()">返回主頁</button></div>
+  </div>
+</div>
+</div>
+
+<script>
+var DATA={
+u1:{
+id:'u1',num:'第一單元',title:'我的身體與健康',tag:'認識身體、衞生、營養與運動',cls:'uc1',
+review:[
+{t:'人體基本構造',d:'人體由頭、頸、軀幹、四肢組成。身體有不同系統：消化系統、呼吸系統、循環系統、神經系統等，互相配合維持生命。'},
+{t:'均衡飲食',d:'食物分為五穀類、蔬果類、肉魚蛋豆類、奶類和油脂類。每天要均衡攝取，多喝水，少吃零食和含糖飲料。'},
+{t:'個人衞生',d:'每天洗澡、早晚刷牙、飯前便後洗手。勤剪指甲、勤換衣物。保持鼻孔和耳朵清潔，不用手挖。'},
+{t:'運動的好處',d:'運動能強健體魄、增強免疫力、幫助長高、改善心情。每天至少做60分鐘體能活動，如跑步、游水、踢球。'},
+{t:'傳染病預防',d:'傳染病由病菌/病毒引起，可透過空氣、接觸、食物傳播。預防方法：接種疫苗、保持衞生、生病時戴口罩、多休息。'}
+],
+questions:[
+{type:'mc',q:'以下哪一項不屬於人體的主要系統？',opts:['消化系統','循環系統','玩具系統','神經系統'],ans:2,explain:'人體有消化、循環、神經等系統，但沒有「玩具系統」。'},
+{type:'tf',q:'每天喝大量汽水可以代替喝水，一樣健康。',ans:false,explain:'汽水含大量糖分和添加劑，不健康。白開水才是最好的飲品。'},
+{type:'mc',q:'以下哪種食物含最多維他命？',opts:['白米飯','薯片','蘋果','朱古力'],ans:2,explain:'水果和蔬菜含豐富維他命。蘋果是水果，維他命含量最高。'},
+{type:'mc',q:'飯前便後應該做甚麼？',opts:['吃零食','玩遊戲','洗手','看電視'],ans:2,explain:'飯前便後洗手是重要的衞生習慣，可防止病菌入口。'},
+{type:'tf',q:'運動後應立即大量喝冰水。',ans:false,explain:'運動後應慢慢補充水分，不宜立即喝大量冰水，以免腸胃不適。'},
+{type:'mc',q:'傳染病主要透過甚麼途徑傳播？',opts:['書本','空氣、接觸、食物','陽光','風'],ans:1,explain:'傳染病可透過空氣（飛沫）、接觸（手觸摸）和食物傳播。'},
+{type:'fill',q:'每天至少做_____分鐘的體能活動。',ans:'60',explain:'根據建議，兒童每天應做至少60分鐘中等至劇烈的體能活動。'},
+{type:'mc',q:'以下哪種習慣對牙齒健康最好？',opts:['睡前吃糖','每天刷牙兩次','只在早上刷牙','不吃蔬菜'],ans:1,explain:'每天早晚刷牙，配合使用牙線，能有效預防蛀牙。'}
+]},
+u2:{
+id:'u2',num:'第二單元',title:'我的家庭與社區',tag:'認識家庭角色、社區設施與服務',cls:'uc2',
+review:[
+{t:'家庭的組成',d:'家庭由父母、子女組成，也有祖父母、兄弟姐妹等。每個家庭成员都有不同的角色和責任，互相照顧和扶持。'},
+{t:'家庭成员的責任',d:'父母：工作、照顧子女、料理家務。子女：幫忙做家務、照顾弟妹、勤力讀書。大家互相尊重和體諒。'},
+{t:'社區設施',d:'社區有學校、圖書館、公園、醫院、消防局、警署、邮局、超市等，方便居民生活。'},
+{t:'社區服務',d:'消防員救火救人、警察維持治安、醫護人員治病救人、清潔工人保持環境整潔。每位社區工作者都值得尊重。'},
+{t:'守望相助',d:'鄰里之間要互相幫助、關心。遇到困難可以向鄰居、社工或有關機構求助。'}
+],
+questions:[
+{type:'mc',q:'以下哪項不是社區設施？',opts:['圖書館','消防局','私人花園','公園'],ans:2,explain:'私人花園不是公共社區設施。圖書館、消防局和公園都是社區設施。'},
+{type:'tf',q:'消防員的工作只是救火。',ans:false,explain:'消防員除了救火，還負責拯救被困人士、處理化學品洩漏、進行急救等。'},
+{type:'mc',q:'在家中，以下哪項是子女可以做的家務？',opts:['維修汽車','幫忙洗碗','經營公司','管理銀行'],ans:1,explain:'子女可以幫忙洗碗、執拾玩具、抹桌子等簡單家務。'},
+{type:'fill',q:'____是維持社會秩序的人員。',ans:'警察',explain:'警察負責維持治安、協助市民、處理案件。'},
+{type:'mc',q:'生病時應該去哪里？',opts:['超市','醫院','公園','戲院'],ans:1,explain:'生病時應該去醫院或診所看醫生。'},
+{type:'tf',q:'鄰居之間應該互相幫助。',ans:true,explain:'守望相助是良好的社區精神，鄰居互相幫助能使社區更和諧。'},
+{type:'mc',q:'以下哪位社區工作者負責保持街道清潔？',opts:['老師','清潔工人','消防員','厨师'],ans:1,explain:'清潔工人負責打掃街道、收集垃圾，保持環境整潔。'},
+{type:'mc',q:'家庭中最重要的溝通方式是？',opts:['大聲争吵','互不理會','耐心傾聽和表達','各自玩手機'],ans:2,explain:'良好的家庭關係需要成員之間耐心溝通，互相傾理解和表達。'}
+]},
+u3:{
+id:'u3',num:'第三單元',title:'我們的環境',tag:'天氣、季節、動植物與環保',cls:'uc3',
+review:[
+{t:'香港的氣候',d:'香港屬於亞熱帶氣候，四季分明。春季潮濕多霧、夏季炎熱多雨、秋季涼爽乾燥、冬季清涼少雨。'},
+{t:'天氣現象',d:'晴天、陰天、下雨、打雷、颱風、霧霾。不同天氣需要穿不同的衣服，做不同的準備。'},
+{t:'植物的生長',d:'植物需要陽光、水分、空氣和土壤才能生長。植物有根、莖、葉、花、果實。光合作用製造食物。'},
+{t:'動物的世界',d:'動物分為哺乳類、鳥類、魚類、昆蟲等。香港常見動物有麻雀、流浪貓狗、蝴蝶、蜻蜓等。候鳥會隨季節遷徙。'},
+{t:'保護環境',d:'3R原則：Reduce（減少）、Reuse（重用）、Recycle（回收）。節約用水用電、減少使用膠袋、分類回收、種植樹木。'}
+],
+questions:[
+{type:'mc',q:'香港夏季的天氣通常是？',opts:['寒冷乾燥','炎熱多雨','涼爽少雨','潮濕多霧'],ans:1,explain:'香港夏季（6-8月）通常炎熱潮濕，雨水較多，有時會有颱風。'},
+{type:'tf',q:'植物只需要水就能生長。',ans:false,explain:'植物生長需要陽光、水分、空氣和土壤中的養分，缺一不可。'},
+{type:'mc',q:'以下哪項不是3R環保原則？',opts:['Reduce（減少）','Reuse（重用）','Recycle（回收）','Repeat（重複）'],ans:3,explain:'3R是Reduce（減少用量）、Reuse（重用物品）、Recycle（循環再造）。'},
+{type:'fill',q:'植物透過_____作用製造食物。',ans:'光合',explain:'植物利用陽光、二氧化碳和水進行光合作用，製造養分。'},
+{type:'mc',q:'候鳥會因甚麼原因遷徙？',opts:['尋找食物和適合的氣候','逃避功課','玩耍','旅行'],ans:0,explain:'候鳥會隨著季節變化遷徙，尋找適合的氣候和充足的食物。'},
+{type:'tf',q:'秋天是香港最潮濕的季節。',ans:false,explain:'香港最潮濕的季節是春季，常有霧霾。秋天相對涼爽乾燥。'},
+{type:'mc',q:'以下哪種做法最環保？',opts:['用完即棄膠杯','自備環保袋購物','每天開長時間冷氣','把所有垃圾丟在一起'],ans:1,explain:'自備環保袋可減少使用膠袋，是最簡單的環保行動之一。'},
+{type:'mc',q:'蝴蝶屬於哪一類動物？',opts:['哺乳類','鳥類','魚類','昆蟲'],ans:3,explain:'蝴蝶有六隻腳、身體分三部分，屬於昆蟲類。'}
+]},
+u4:{
+id:'u4',num:'第四單元',title:'簡單科學',tag:'力、磁力、水循環、光與影',cls:'uc4',
+review:[
+{t:'力的認識',d:'力是使物體移動或改變狀態的力量。推和拉都是力。摩擦力會阻礙物體移動，潤滑劑可減少摩擦。'},
+{t:'磁力',d:'磁鐵有南北兩極，同極相斥、異極相吸。磁鐵可以吸起鐵、鈷、鎳等金屬。磁力能隔著物體產生作用。'},
+{t:'水循環',d:'水從海洋蒸發→形成雲→凝結成雨→流入河流→回到大海，不斷循環。蒸發、凝結、降水是水循環的三個主要步驟。'},
+{t:'光和影',d:'光沿直線傳播。不透明物體擋住光線就會產生影子。光源、物體和屏幕的位置影響影子的大小和形狀。'},
+{t:'簡單機械',d:'斜面、滑輪、槓桿是簡單機械。斜面可省力（如斜路）、滑輪可改變力的方向、槓桿可放大力量。'}
+],
+questions:[
+{type:'mc',q:'以下哪對磁極會互相吸引？',opts:['北極和北極','南極和南極','北極和南極','以上都不會'],ans:2,explain:'磁鐵的異極（北極和南極）會互相吸引，同極會互相排斥。'},
+{type:'tf',q:'影子的形成需要光源、物體和屏幕。',ans:true,explain:'光被不透明物體擋住後，在屏幕（如地面、牆壁）上形成影子。'},
+{type:'fill',q:'水循環中，水變成水蒸氣的過程叫做_____。',ans:'蒸發',explain:'蒸發是水受熱變成水蒸氣的過程，是水循環的重要步驟。'},
+{type:'mc',q:'以下哪種是簡單機械？',opts:['玩具車','滑輪','計算機','時鐘'],ans:1,explain:'滑輪是六種簡單機械之一，可以改變力的方向，幫助我們搬運重物。'},
+{type:'tf',q:'磁力可以隔著物體產生作用。',ans:true,explain:'磁力能穿過紙張、塑膠等非金屬物體產生作用。'},
+{type:'mc',q:'用力推一個重箱子但推不動，是因為甚麼力的阻礙？',opts:['磁力','摩擦力','電力','地心吸力'],ans:1,explain:'箱子和地面之間的摩擦力阻礙了箱子移動。在箱子下放圓棍可減少摩擦。'},
+{type:'mc',q:'太陽光下，一棵樹的影子在上午會指向哪個方向？',opts:['西方','東方','北方','不會有影子'],ans:0,explain:'上午太陽在東方，影子會在物體的相反方向，即西方。'},
+{type:'fill',q:'磁鐵的兩端稱為_____極。',ans:'磁',explain:'磁鐵的兩端稱為磁極，分為北極（N）和南極（S）。'}
+]},
+u5:{
+id:'u5',num:'第五單元',title:'香港知多少',tag:'地标、文化、節日與交通',cls:'uc5',
+review:[
+{t:'香港地标',d:'香港著名地标：維多利亞港、太平山頂、天壇大佛、香港迪士尼樂園、西九文化區、尖沙咀鐘樓等。'},
+{t:'香港節日',d:'農曆新年（春節）、中秋節（賞月、燈籠）、端午節（龍舟）、重陽節（登高）、聖誕節等。不同節日有不同習俗。'},
+{t:'香港文化',d:'香港是中西文化交汇的城市。粵語為主要語言，也有英語。飲茶、點心、舞獅、長洲太平清醮都是本地文化。'},
+{t:'交通與運輸',d:'香港交通便利：港鐵、巴士、電車、小輪、的士、纜車。八達通卡可乘搭大部分交通工具。'},
+{t:'香港歷史小知識',d:'香港從前是小漁村，後來發展成為國際都市。1997年7月1日回歸中國，實行「一國兩制」。'}
+],
+questions:[
+{type:'mc',q:'以下哪個是香港的地標？',opts:['長城','天壇大佛','富士山','自由神像'],ans:1,explain:'天壇大佛位於香港大嶼山，是香港著名地标之一。'},
+{type:'tf',q:'中秋節的傳統習俗包括賞月和吃月餅。',ans:true,explain:'中秋節在農曆八月十五，家人團聚賞月、吃月餅、提燈籠是主要習俗。'},
+{type:'mc',q:'香港回歸中國的日期是？',opts:['1997年7月1日','2000年1月1日','1949年10月1日','2020年7月1日'],ans:0,explain:'1997年7月1日香港回歸中國，結束英國管治。'},
+{type:'fill',q:'在香港乘搭公共交通工具，通常使用_____卡。',ans:'八達通',explain:'八達通卡是一種電子付費卡，可用於港鐵、巴士、便利店等。'},
+{type:'mc',q:'以下哪種不是香港的傳統節日習俗？',opts:['划龍舟','吃湯圓','賞櫻花','舞獅'],ans:2,explain:'賞櫻花是日本的傳統活動。划龍舟（端午節）、吃湯圓（冬至）、舞獅（新年）都是香港習俗。'},
+{type:'mc',q:'香港的主要交通工具有很多，以下哪項是正確的？',opts:['港鐵、巴士、電車、小輪','只有港鐵','只有巴士和的士','火車和飛機'],ans:0,explain:'香港有多種交通工具：港鐵、巴士、電車、小輪、的士、纜車等。'},
+{type:'tf',q:'維多利亞港是世界上最著名的海港之一。',ans:true,explain:'維多利亞港位於香港島和九龍之間，以美景聞名，「香港夜景」是世界三大夜景之一。'},
+{type:'mc',q:'以下哪個節日在農曆正月初一？',opts:['中秋節','端午節','農曆新年','重陽節'],ans:2,explain:'農曆正月初一是農曆新年（春節），是中國人最重要的傳統節日。'}
+]},
+u6:{
+id:'u6',num:'第六單元',title:'安全與公民',tag:'道路安全、防火、守法與公德',cls:'uc6',
+review:[
+{t:'道路安全',d:'過馬路要「停、望、聽、行」：停下来看交通燈、望左右、聽有沒有車、安全時才過馬路。要走行人過路設施。'},
+{t:'防火安全',d:'不玩火、不玩火柴和打火機。認識逃生路線和滅火器位置。發生火災時彎腰前行、用濕毛巾捂住口鼻、盡快離開。'},
+{t:'家居安全',d:'小心用電：不用濕手觸摸電器。小心用水：洗澡時注意防滑。藥物和清潔劑要放在安全地方，不可隨意觸碰。'},
+{t:'守法與公德',d:'遵守法律和學校規則。在公共場所要安靜、排隊、愛護公物、不亂扔垃圾。尊重他人、禮貌待人。'},
+{t:'求助方法',d:'遇到危險或困難：打999報警/叫救護車、找老師或家長帮忙、記住自己的姓名和地址。熟記緊急聯絡電話。'}
+],
+questions:[
+{type:'mc',q:'過馬路時，正確的做法是？',opts:['直接衝過馬路','低頭看手機過馬路','停、望、聽、行','閉著眼過馬路'],ans:2,explain:'過馬路要「停、望、聽、行」：先停下、左右望、聽有沒有車、安全時才過。'},
+{type:'tf',q:'發生火災時應該坐電梯逃生。',ans:false,explain:'發生火災時絕對不能坐電梯，因為電梯可能停電困住你。應走逃生梯離開。'},
+{type:'fill',q:'遇到緊急情況可以打_____報警求助。',ans:'999',explain:'在香港，遇到緊急情況（火災、急救、罪案）可以打999求助。'},
+{type:'mc',q:'以下哪項是良好的公德行為？',opts:['在圖書館大聲說話','排隊等候','亂扔垃圾','破壞公物'],ans:1,explain:'排隊等候是基本的公德行為，尊重他人也讓秩序更好。'},
+{type:'tf',q:'可以用濕手觸摸電器開關。',ans:false,explain:'濕手觸摸電器會有觸電的危險，一定要用乾的手操作電器。'},
+{type:'mc',q:'發生火災時應該怎樣移動？',opts:['站直跑','趴在地上爬行','跳窗戶','站著不動'],ans:1,explain:'火災時煙霧會上升，彎腰或趴下爬行可以避免吸入濃煙。'},
+{type:'mc',q:'在學校裡，以下哪項是守規則的行為？',opts:['上課時玩遊戲','排隊打飯','欺負同學','在走廊奔跑'],ans:1,explain:'排隊打飯是遵守學校規則的好行為。'},
+{type:'fill',q:'過馬路時要走_____設施。',ans:'行人過路',explain:'過馬路要使用行人天橋、隧道或斑馬線等行人過路設施，比較安全。'}
+]},
+quiz:{id:'quiz',num:'模擬小測',title:'常識小測驗',tag:'綜合六個單元',cls:'ucm',questions:[]}
+};
+
+// STATE
+var S={mode:'single',cur:null,rq:[],ri:0,pts:[0,0],turn:0,stars:{},sound:true,names:['爸爸','孩子']};
+var LS_KEY='gs_p3_v1';
+function loadProgress(){try{var d=localStorage.getItem(LS_KEY);if(d)S.stars=JSON.parse(d)}catch(e){}}
+function saveProgress(){try{localStorage.setItem(LS_KEY,JSON.stringify(S.stars))}catch(e){}}
+function totalStars(){var t=0;for(var k in S.stars)t+=S.stars[k];return t}
+
+// SOUND
+var audioCtx;
+function beep(f,d,t){if(!S.sound)return;try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=0.15;g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d/1000);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d/1000)}catch(e){}}
+function sndCorrect(){beep(523,100);setTimeout(function(){beep(659,100)},100)}
+function sndWrong(){beep(220,300,'sawtooth')}
+function sndWin(){beep(523,120);setTimeout(function(){beep(659,120)},130);setTimeout(function(){beep(784,200)},260)}
+
+function toggleSound(){S.sound=!S.sound;document.getElementById('soundBtn').textContent='聲音：'+(S.sound?'開':'關')}
+
+// CONFETTI
+function confetti(){var c=['#ff8fab','#06d6a0','#4d96ff','#ffb703','#9b5de5','#ff8c42'];for(var i=0;i<40;i++){var e=document.createElement('div');e.className='conf';e.style.cssText='left:'+Math.random()*100+'vw;background:'+c[i%c.length]+';width:'+(6+Math.random()*6)+'px;height:'+(6+Math.random()*6)+'px;animation-duration:'+(1.5+Math.random()*2)+'s;animation-delay:'+(Math.random()*0.5)+'s';document.body.appendChild(e);setTimeout(function(el){el.remove()},4000,e)}}
+
+// SCREEN
+function showScreen(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById('screen-'+id);if(el)el.classList.add('active')}
+
+function goHome(){
+  S.cur=null;S.rq=[];S.ri=0;S.pts=[0,0];S.turn=0;
+  showScreen('home');renderHome();updateScoreline()}
+
+function setMode(m){
+  S.mode=m;
+  document.getElementById('modeSingle').classList.toggle('sel',m==='single');
+  document.getElementById('modeTwo').classList.toggle('sel',m==='two');
+  document.getElementById('nameRow').style.display=m==='two'?'flex':'none';
+  saveNames();
+}
+function saveNames(){
+  S.names[0]=document.getElementById('name1').value||'爸爸';
+  S.names[1]=document.getElementById('name2').value||'孩子';
+}
+
+function renderHome(){
+  var g=document.getElementById('unitGrid');var h='';
+  var keys=['u1','u2','u3','u4','u5','u6','quiz'];
+  keys.forEach(function(k){
+    var u=DATA[k];
+    var got=S.stars[k]||0;
+    var max=u.id==='quiz'?3:1;
+    var st='';for(var i=0;i<max;i++)st+='<span class="'+(i<got?'got':'off')+'">★</span>';
+    h+='<div class="unit-card '+u.cls+'" onclick="enterUnit(\''+k+'\')">';
+    h+='<div class="u-num">'+u.num+'</div>';
+    h+='<h3>'+u.title+'</h3>';
+    h+='<div class="u-tag">'+u.tag+'</div>';
+    h+='<div class="ustars">'+st+'</div>';
+    h+='</div>';
+  });
+  g.innerHTML=h;
+  document.getElementById('totalStars').textContent=totalStars();
+}
+
+function enterUnit(k){
+  S.cur=k;
+  if(k==='quiz'){
+    // Build quiz from random questions across all units
+    var pool=[];
+    ['u1','u2','u3','u4','u5','u6'].forEach(function(uk){
+      DATA[uk].questions.forEach(function(q){pool.push(q)});
+    });
+    shuffle(pool);
+    DATA.quiz.questions=pool.slice(0,20);
+  }
+  showReview();
+}
+
+// REVIEW
+var revIdx=0;
+function showReview(){
+  revIdx=0;showScreen('review');renderFlash();
+}
+function renderFlash(){
+  var u=DATA[S.cur];var r=u.review;
+  var c=document.getElementById('flashCard');
+  c.innerHTML='<div class="f-t">'+r[revIdx].t+'</div><div class="f-d">'+r[revIdx].d+'</div>';
+  document.getElementById('revCount').textContent=(revIdx+1)+' / '+r.length;
+}
+function revNav(d){
+  var u=DATA[S.cur];var r=u.review;
+  revIdx=Math.max(0,Math.min(r.length-1,revIdx+d));
+  renderFlash();
+}
+
+// QUIZ
+function startRounds(){
+  var u=DATA[S.cur];
+  S.rq=u.questions.slice();shuffle(S.rq);
+  S.ri=0;S.pts=[0,0];S.turn=0;
+  showScreen('quiz');renderQ();
+}
+
+function renderQ(){
+  if(S.ri>=S.rq.length){showResult();return}
+  var q=S.rq[S.ri];
+  var sc=document.getElementById('screen-quiz');
+  var h='';
+  if(S.mode==='two'){
+    h+='<div class="turnbar p'+S.turn+'">'+S.names[S.turn]+' 的回合</div>';
+  }
+  h+='<div class="card">';
+  h+='<div class="qhead"><span class="qcount">第 '+(S.ri+1)+' / '+S.rq.length+' 題</span>';
+  h+='<div class="qtags"><span class="tag">'+typeLabel(q.type)+'</span></div></div>';
+  h+='<div class="qtext">'+esc(q.q)+'</div>';
+
+  if(q.type==='mc'){
+    var letters='ABCD';
+    q.opts.forEach(function(o,i){
+      h+='<button class="opt" data-i="'+i+'" onclick="ansMC(this,'+i+','+q.ans+')"><span class="ltag">'+letters[i]+'</span><span>'+esc(o)+'</span></button>';
+    });
+  } else if(q.type==='tf'){
+    h+='<button class="opt" data-v="true" onclick="ansTF(this,true,'+q.ans+')"><span class="ltag">✓</span><span>對</span></button>';
+    h+='<button class="opt" data-v="false" onclick="ansTF(this,false,'+q.ans+')"><span class="ltag">✗</span><span>錯</span></button>';
+  } else if(q.type==='fill'){
+    h+='<div style="margin:10px 0"><input id="fillInput" type="text" placeholder="輸入答案..." style="width:100%;padding:12px;border:3px solid #ddd6ff;border-radius:12px;font-size:1.1rem;font-family:inherit"></div>';
+    h+='<button class="btn btn-primary" onclick="ansFill()">確認</button>';
+  }
+
+  h+='<div class="fb" id="feedback"></div>';
+  h+='<div class="next-row" id="nextRow" style="display:none"><button class="btn btn-primary" onclick="nextQ()">下一題 &#8594;</button></div>';
+  h+='</div>';
+  sc.innerHTML=h;
+  if(q.type==='fill'){setTimeout(function(){var inp=document.getElementById('fillInput');if(inp)inp.focus()},100)}
+}
+
+function ansMC(el,idx,ans){
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  document.querySelectorAll('.opt').forEach(function(o){o.disabled=true});
+  var correct=idx===ans;
+  if(correct){el.classList.add('correct');S.pts[S.turn]++;sndCorrect()}else{
+    el.classList.add('wrong');sndWrong();
+    document.querySelectorAll('.opt')[ans].classList.add('correct');
+  }
+  showFB(correct,S.rq[S.ri].explain);
+}
+
+function ansTF(el,val,ans){
+  if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+  document.querySelectorAll('.opt').forEach(function(o){o.disabled=true});
+  var correct=val===ans;
+  if(correct){el.classList.add('correct');S.pts[S.turn]++;sndCorrect()}else{
+    el.classList.add('wrong');sndWrong();
+    document.querySelectorAll('.opt').forEach(function(o){if((o.dataset.v==='true')===(ans===true))o.classList.add('correct')});
+  }
+  showFB(correct,S.rq[S.ri].explain);
+}
+
+function ansFill(){
+  var inp=document.getElementById('fillInput');if(!inp)return;
+  var val=inp.value.trim();
+  if(!val)return;
+  var q=S.rq[S.ri];
+  var correct=val===q.ans;
+  inp.disabled=true;
+  if(correct){inp.style.borderColor='#06d6a0';S.pts[S.turn]++;sndCorrect()}
+  else{inp.style.borderColor='#ef476f';sndWrong()}
+  showFB(correct,(correct?'':'正確答案：'+q.ans+'。')+q.explain);
+}
+
+function showFB(ok,txt){
+  var fb=document.getElementById('feedback');
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<div class="fb-title">'+(ok?'✓ 答對了！':'✗ 答錯了')+'</div>'+txt;
+  document.getElementById('nextRow').style.display='';
+}
+
+function nextQ(){
+  S.ri++;
+  if(S.mode==='two')S.turn=1-S.turn;
+  updateScoreline();
+  renderQ();
+}
+
+function updateScoreline(){
+  var sl=document.getElementById('scoreline');
+  if(S.mode==='two'&&S.rq.length>0){
+    sl.innerHTML='<div class="score p0">'+S.names[0]+': '+S.pts[0]+'</div><div class="score p1">'+S.names[1]+': '+S.pts[1]+'</div>';
+  }else{sl.innerHTML=''}
+}
+
+// RESULT
+function showResult(){
+  showScreen('result');sndWin();confetti();
+  var u=DATA[S.cur];var total=S.rq.length;
+  var score=S.mode==='two'?Math.max(S.pts[0],S.pts[1]):S.pts[0];
+  var pct=Math.round(score/total*100);
+  var stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+
+  // Save stars
+  if(S.cur==='quiz'){
+    var prev=S.stars.quiz||0;
+    if(stars>prev)S.stars.quiz=stars;
+  }else{
+    S.stars[S.cur]=1;
+  }
+  saveProgress();
+
+  var starH='';for(var i=0;i<3;i++)starH+='<span class="'+(i<stars?'got':'no')+'">★</span>';
+  var msg=stars===3?'太棒了！完美表現！🎉':stars===2?'做得很好！繼續努力！👏':stars===1?'不錯！再試一次可以更好！💪':'別灰心，多練習就會進步！💪';
+
+  var h='<h2>'+u.title+' — 完成！</h2>';
+  h+='<div class="bigscore">'+score+' / '+total+'</div>';
+  h+='<div class="rstars">'+starH+'</div>';
+  h+='<div class="rmsg">'+msg+'</div>';
+  h+='<div class="rsub">正確率：'+pct+'%'+(S.mode==='two'?'<br>'+S.names[0]+': '+S.pts[0]+' 分 | '+S.names[1]+': '+S.pts[1]+' 分':'')+'</div>';
+  h+='<div class="rbtns">';
+  h+='<button class="btn btn-primary" onclick="goHome()">返回主頁</button>';
+  h+='<button class="btn btn-ghost" onclick="enterUnit(\''+S.cur+'\')">再挑戰一次</button>';
+  h+='</div>';
+  document.getElementById('resultBox').innerHTML=h;
+}
+
+// STARS TABLE
+function showStars(){
+  showScreen('stars');
+  var keys=['u1','u2','u3','u4','u5','u6','quiz'];
+  var h='<tr><th>單元</th><th>星星</th><th>狀態</th></tr>';
+  var total=0;
+  keys.forEach(function(k){
+    var u=DATA[k];var got=S.stars[k]||0;var max=k==='quiz'?3:1;
+    total+=got;
+    var st='';for(var i=0;i<max;i++)st+='<span class="'+(i<got?'got':'no')+'">★</span>';
+    h+='<tr><td>'+u.title+'</td><td>'+st+'</td><td>'+(got>=max?'已完成':'未完成')+'</td></tr>';
+  });
+  document.getElementById('starTable').innerHTML=h;
+  var reward=total>=9?'🏆 全部完成！你是常識小天才！':total>=6?'🌟 很棒！快要全部完成了！':total>=3?'👍 不錯的成績！繼續加油！':'💪 多練習，你會越來越好的！';
+  document.getElementById('rewardBox').innerHTML='星星總數：'+total+' / 9<br>'+reward;
+}
+
+// UTILS
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function typeLabel(t){return{mc:'選擇題',tf:'是非題',fill:'填充題'}[t]||t}
+function resetAll(){if(confirm('確定要重設所有進度嗎？')){S.stars={};saveProgress();renderHome();totalStars()}}
+
+// INIT
+loadProgress();setMode('single');renderHome();showScreen('home');
+</script>
+<script>
+(function(){
+  var PWD='yau';
+  var ls=document.getElementById('lockScreen');
+  var app=document.getElementById('app');
+  var inp=document.getElementById('pwdInput');
+  var btn=document.getElementById('pwdBtn');
+  var err=document.getElementById('pwdErr');
+  function unlock(){
+    var v=inp.value.trim();
+    if(v===PWD){
+      ls.style.display='none';
+      app.style.display='';
+    }else{
+      err.style.display='';
+      inp.value='';
+      inp.focus();
+    }
+  }
+  btn.addEventListener('click',unlock);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+  inp.focus();
+})();
+</script>
+</body>
+</html>
