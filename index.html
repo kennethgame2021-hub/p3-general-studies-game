@@ -122,6 +122,65 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 .footer-note{margin-top:20px;color:#7a7fae;font-size:.88rem;line-height:1.8;text-align:center}
 .small-btn{background:none;border:none;color:#7a7fae;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:.9rem}
 .hidden{display:none!important}
+.sec-title{font-size:1.35rem;font-weight:900;margin:22px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.paper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.paper-card{background:#fff;border-radius:22px;padding:18px;border:3px solid #d8ccff;box-shadow:0 6px 18px rgba(90,90,160,.12);cursor:pointer;transition:.15s}
+.paper-card:hover{transform:translateY(-3px)}
+.paper-card.pa{border-color:#b5e6f0}
+.paper-card.pb{border-color:#ffe3a8}
+.paper-card h3{font-size:1.18rem;margin:6px 0}
+.paper-card .p-tag{display:inline-block;font-size:.8rem;font-weight:800;color:#fff;background:#00b4d8;padding:3px 10px;border-radius:999px}
+.paper-card.pb .p-tag{background:#ffb703}
+.paper-card .p-meta{color:#7a7fae;font-size:.9rem;line-height:1.6;margin:6px 0 10px;font-weight:700}
+.paper-card .p-stars{font-size:1.25rem;letter-spacing:3px}
+.name-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{background:#f1ebff;border:2px solid #ddd6ff;border-radius:999px;padding:4px 10px;font-family:inherit;font-size:.82rem;font-weight:700;color:#6c5ce7;cursor:pointer}
+.chip:hover{background:#e9e2ff}
+.exam-progress{background:#fff;border:2px solid #d8ccff;border-radius:14px;padding:8px 14px;font-weight:800;color:#7a7fae;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.92rem}
+.exam-progress .ep-marks{color:#ff8c42}
+.sec-table{width:100%;border-collapse:collapse;margin:10px 0}
+.sec-table td{border-bottom:2px solid #eeeaff;padding:9px 6px;font-size:.95rem}
+.sec-table td:last-child{text-align:right;font-weight:900;color:#ff8c42}
+.hintline{background:#fff7e0;border:2px solid #ffd76b;border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700;line-height:1.7;color:#8a6500;font-size:.95rem}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:#f8f5ff;border-radius:16px;padding:12px;margin:10px 0 16px;position:sticky;top:6px;z-index:5;border:2px solid #e2d9ff;box-shadow:0 6px 14px rgba(90,90,160,.14)}
+.wb-chip{background:#fff;border:3px solid #ddd6ff;border-radius:12px;padding:8px 14px;font-family:inherit;font-size:1.05rem;font-weight:800;color:#33365e;cursor:pointer}
+.wb-chip.sel{border-color:#ff8c42;background:#fff3d6;transform:translateY(-2px)}
+.wb-chip.used{opacity:.3;text-decoration:line-through;cursor:default}
+.wb-item{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed #eeeaff;font-size:1.08rem;font-weight:700;line-height:1.8}
+.wb-num{color:#7a7fae;font-weight:900;min-width:22px}
+.wb-blank{display:inline-block;min-width:92px;padding:1px 10px;border-bottom:3px solid #06d6a0;color:#06d6a0;font-weight:900;cursor:pointer;text-align:center}
+.wb-blank.filled{background:#e9fbf7;border-radius:8px 8px 0 0}
+.wb-blank.ok{border-color:#06d6a0;background:#e9fbf7;color:#0b7d6f}
+.wb-blank.no{border-color:#ef476f;background:#ffe9ef;color:#a0244a}
+.wb-ans{font-size:.86rem;color:#a0244a;font-weight:800;display:block}
+.mgroup{background:#fff;border-radius:18px;padding:14px;margin:12px 0;border:2px solid #eeeaff}
+.mgroup h4{font-size:1rem;margin-bottom:10px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcell{border:3px solid #ddd6ff;background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left;font-family:inherit;font-size:1rem;font-weight:700;color:#33365e;cursor:pointer;line-height:1.5;width:100%}
+.mcell.sel{border-color:#ff8c42;background:#fff3d6}
+.mcell.ok{border-color:#06d6a0;background:#e9fbf7}
+.mcell.no{border-color:#ef476f;background:#ffe9ef}
+.mcell .pair{float:right;font-weight:900;color:#6c5ce7}
+.catwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.catbox{border:3px dashed #b8f0e4;border-radius:16px;padding:10px;min-height:90px;background:#f7fffc}
+.catbox h4{font-size:.92rem;color:#0b7d6f;margin-bottom:8px;text-align:center}
+.cat-items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.citem{background:#fff;border:3px solid #ddd6ff;border-radius:12px;padding:7px 10px;font-family:inherit;font-size:.95rem;font-weight:800;color:#33365e;cursor:pointer}
+.citem.sel{border-color:#ff8c42;background:#fff3d6}
+.citem.ok{border-color:#06d6a0;background:#e9fbf7}
+.citem.no{border-color:#ef476f;background:#ffe9ef}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vennzones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.vzone{border:3px dashed #dcc9ff;border-radius:16px;padding:10px;min-height:110px;background:#fcfaff}
+.vzone h4{font-size:.9rem;text-align:center;color:#6c5ce7;margin-bottom:8px}
+.vchip{display:block;width:100%;background:#fff;border:2px solid #ddd6ff;border-radius:10px;padding:7px 8px;font-family:inherit;font-size:.88rem;font-weight:700;color:#33365e;cursor:pointer;margin:6px 0;text-align:left}
+.vchip.sel{border-color:#ff8c42;background:#fff3d6}
+.vchip.ok{border-color:#06d6a0;background:#e9fbf7}
+.vchip.no{border-color:#ef476f;background:#ffe9ef}
+.exam-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.wrong-item{background:#fff7f9;border:2px solid #ffd1de;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:.95rem;line-height:1.7}
+.wrong-item b{color:#a0244a}
+@media(max-width:620px){.vennzones{grid-template-columns:1fr}.mgrid,.catwrap{gap:8px}.mcell,.citem{font-size:.92rem;padding:8px}.vchip{font-size:.92rem}.hero h1{font-size:1.45rem}.qtext{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -146,7 +205,7 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 <div id="screen-home" class="screen">
   <div class="hero">
     <h1>小三常識科學習遊戲</h1>
-    <p>親子溫習 &#9733; 六個單元 + 模擬小測<br>涵蓋健康、社區、環境、科學、香港文化、安全與公民。</p>
+    <p>親子溫習 &#9733; 六個單元 + 模擬小測 + 兩份段考模擬卷<br>全部答案點選作答，毋須打字；涵蓋健康、社區、環境、科學、香港文化、安全與公民。</p>
   </div>
   <div class="card">
     <div class="modes">
@@ -154,17 +213,19 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
       <div class="mode-btn" id="modeTwo" onclick="setMode('two')">親子對戰<small>家長與孩子輪流出戰</small></div>
     </div>
     <div class="name-row" id="nameRow">
-      <div class="name-box"><label>玩家一（家長）</label><input id="name1" value="爸爸" oninput="saveNames()"></div>
-      <div class="name-box"><label>玩家二（孩子）</label><input id="name2" value="孩子" oninput="saveNames()"></div>
+      <div class="name-box"><label>玩家一（家長）</label><input id="name1" value="爸爸" oninput="saveNames()"><div class="name-chips"><button class="chip" onclick="quickName(1,'爸爸')">爸爸</button><button class="chip" onclick="quickName(1,'媽媽')">媽媽</button></div></div>
+      <div class="name-box"><label>玩家二（孩子）</label><input id="name2" value="孩子" oninput="saveNames()"><div class="name-chips"><button class="chip" onclick="quickName(2,'孩子')">孩子</button><button class="chip" onclick="quickName(2,'姐姐')">姐姐</button><button class="chip" onclick="quickName(2,'妹妹')">妹妹</button><button class="chip" onclick="quickName(2,'哥哥')">哥哥</button><button class="chip" onclick="quickName(2,'弟弟')">弟弟</button></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <span style="font-weight:800">星星總數：<span id="totalStars" style="color:#ff8c42;font-size:1.3rem">0</span> / 9</span>
+      <span style="font-weight:800">星星總數：<span id="totalStars" style="color:#ff8c42;font-size:1.3rem">0</span> / <span id="maxStars">15</span></span>
       <button class="btn btn-gold" style="padding:10px 18px;font-size:1rem" onclick="showStars()">星星總成績表</button>
       <button class="small-btn" onclick="resetAll()">重設全部進度</button>
     </div>
   </div>
   <div class="unit-grid" id="unitGrid"></div>
-  <div class="footer-note">玩法：先看「溫習小錦囊」，再答題。答錯時會顯示解說，溫故知新！<br>每完成一單元獲 1 顆星；模擬小測按分數換星。</div>
+  <h2 class="sec-title">段考模擬卷 <span class="tag t3">點選作答</span></h2>
+  <div class="paper-grid" id="paperGrid"></div>
+  <div class="footer-note">玩法：先看「溫習小錦囊」，再答題。答錯時會顯示解說，溫故知新！<br>每完成一單元獲 1 顆星；模擬小測、段考模擬卷按分數換星。<br>所有答案只需點選，小朋友不用輸入中文。</div>
 </div>
 
 <div id="screen-review" class="screen">
@@ -181,6 +242,11 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 <div id="screen-quiz" class="screen"></div>
 <div id="screen-match" class="screen"></div>
 <div id="screen-order" class="screen"></div>
+<div id="screen-exam" class="screen"></div>
+
+<div id="screen-exam-result" class="screen">
+  <div class="card result-hero" id="examResultBox"></div>
+</div>
 
 <div id="screen-result" class="screen">
   <div class="card result-hero" id="resultBox"></div>
@@ -205,7 +271,10 @@ review:[
 {t:'均衡飲食',d:'食物分為五穀類、蔬果類、肉魚蛋豆類、奶類和油脂類。每天要均衡攝取，多喝水，少吃零食和含糖飲料。'},
 {t:'個人衞生',d:'每天洗澡、早晚刷牙、飯前便後洗手。勤剪指甲、勤換衣物。保持鼻孔和耳朵清潔，不用手挖。'},
 {t:'運動的好處',d:'運動能強健體魄、增強免疫力、幫助長高、改善心情。每天至少做60分鐘體能活動，如跑步、游水、踢球。'},
-{t:'傳染病預防',d:'傳染病由病菌/病毒引起，可透過空氣、接觸、食物傳播。預防方法：接種疫苗、保持衞生、生病時戴口罩、多休息。'}
+{t:'傳染病預防',d:'傳染病由病菌/病毒引起，可透過空氣、接觸、食物傳播。預防方法：接種疫苗、保持衞生、生病時戴口罩、多休息。'},
+{t:'藥物安全',d:'藥物要放在陰涼乾爽、兒童拿不到的地方；服藥前看清標籤和有效期；依醫生指示服藥，並用開水送服。服藥後出現不良反應，要立即停藥並求醫。'},
+{t:'吸煙、酒精與毒品',d:'吸煙會令手指和牙齒變黃、減弱肺功能，增加患嚴重疾病的機會。長期過量喝酒會傷害腦部、肝臟，導致胃出血。吸毒會上癮、嚴重損害健康，甚至死亡。朋友引誘時要堅決拒絕。'},
+{t:'生病與休息',d:'生病發燒要看醫生、按時服藥、多休息、多喝水、吃容易消化的食物；不要以為服了藥就可以立即做劇烈運動。'}
 ],
 questions:[
 {type:'mc',q:'以下哪一項不屬於人體的主要系統？',opts:['消化系統','循環系統','玩具系統','神經系統'],ans:2,explain:'人體有消化、循環、神經等系統，但沒有「玩具系統」。'},
@@ -214,16 +283,25 @@ questions:[
 {type:'mc',q:'飯前便後應該做甚麼？',opts:['吃零食','玩遊戲','洗手','看電視'],ans:2,explain:'飯前便後洗手是重要的衞生習慣，可防止病菌入口。'},
 {type:'tf',q:'運動後應立即大量喝冰水。',ans:false,explain:'運動後應慢慢補充水分，不宜立即喝大量冰水，以免腸胃不適。'},
 {type:'mc',q:'傳染病主要透過甚麼途徑傳播？',opts:['書本','空氣、接觸、食物','陽光','風'],ans:1,explain:'傳染病可透過空氣（飛沫）、接觸（手觸摸）和食物傳播。'},
-{type:'fill',q:'每天至少做_____分鐘的體能活動。',ans:'60',explain:'根據建議，兒童每天應做至少60分鐘中等至劇烈的體能活動。'},
+{type:'mc',q:'每天至少做多少分鐘的體能活動？',opts:['30分鐘','60分鐘','90分鐘','120分鐘'],ans:1,explain:'根據建議，兒童每天應做至少60分鐘中等至劇烈的體能活動。'},
 {type:'mc',q:'以下哪種習慣對牙齒健康最好？',opts:['睡前吃糖','每天刷牙兩次','只在早上刷牙','不吃蔬菜'],ans:1,explain:'每天早晚刷牙，配合使用牙線，能有效預防蛀牙。'},
-{type:'fill',q:'長期_____會減弱肺功能和令牙齒變黃。',ans:'吸煙',explain:'吸煙有害健康，會減弱肺功能和令牙齒變黃。'},
+{type:'mc',q:'長期_____會減弱肺功能和令牙齒變黃。',opts:['吸煙','飲酒','熬夜','吃糖'],ans:0,explain:'吸煙有害健康，會減弱肺功能和令牙齒變黃。'},
 {type:'tf',q:'即使病情有改善，也不應該隨便停服藥物。',ans:true,explain:'不應隨便停服藥物，應完成整個療程。'},
 {type:'mc',q:'服藥後應留意是否出現甚麼？',opts:['副作用','更餓','更精神','更想睡'],ans:0,explain:'服藥後應留意是否出現副作用，適時返回診所求醫。'},
 {type:'mc',q:'我們應該用甚麼飲品送服藥物？',opts:['汽水','果汁','開水','牛奶'],ans:2,explain:'應用開水送服藥物。'},
-{type:'fill',q:'我們應大方_____朋友的無心之失。',ans:'原諒',explain:'朋友無心之失要原諒。'},
+{type:'mc',q:'我們應大方_____朋友的無心之失。',opts:['原諒','責怪','嘲笑','忘記'],ans:0,explain:'朋友無心之失要原諒。'},
 {type:'tf',q:'發脾氣會傷害自己和別人。',ans:true,explain:'發脾氣會傷害自己和別人，感到生氣時要保持冷靜。'},
 {type:'mc',q:'感到不愉快時，我們可以怎樣放鬆心情？',opts:['大哭一場','向別人傾訴','聽音樂','做運動'],ans:1,explain:'感到不愉快時，可以向別人傾訴、聽音樂或做運動來放鬆心情。'},
-{type:'fill',q:'每天至少做_____分鐘的體能活動。',ans:'60',explain:'根據建議，兒童每天應做至少60分鐘中等至劇烈的體能活動。'}
+{type:'mc',q:'藥物應儲存在甚麼地方？',opts:['廚房爐邊','陰涼乾爽、兒童拿不到的地方','窗邊陽光直射','雪櫃冰格'],ans:1,explain:'藥物應放在陰涼乾爽、兒童拿不到的地方，避免誤服。'},
+{type:'mc',q:'服藥前應先做甚麼？',opts:['查看藥物標籤和有效期','一次吃兩倍分量','用汽水送服','把藥物分享給朋友'],ans:0,explain:'服藥前要仔細閱讀藥物標籤上的資料，並留意有效期。'},
+{type:'mc',q:'服藥後出現不良反應，應該怎樣做？',opts:['繼續服藥','增加分量','立即停藥並求醫','若無其事'],ans:2,explain:'出現不良反應應立即停止服藥，並告訴家長或求醫。'},
+{type:'mc',q:'以下哪項是吸煙的禍害？',opts:['令手指和牙齒變黃、減弱肺功能','令視力變好','增強記憶力','令皮膚變白'],ans:0,explain:'吸煙會令手指和牙齒變黃，減弱肺功能，增加患病機會。'},
+{type:'mc',q:'長期過量喝酒會傷害哪些器官？',opts:['只會傷害心臟','腦部、肝臟和胃部','只會傷害肺部','不會傷害任何器官'],ans:1,explain:'長期過量喝酒會令腦部受損、引致肝癌和胃出血。'},
+{type:'mc',q:'朋友引誘你喝酒或吸煙，應該怎樣做？',opts:['嘗試一次','堅決拒絕','隱瞞家人','跟他們一起做'],ans:1,explain:'要堅決拒絕朋友的引誘，遠離煙酒和毒品。'},
+{type:'mc',q:'吸毒有甚麼禍害？',opts:['令人更聰明','嚴重損害健康，甚至死亡','令成績進步','令人長高'],ans:1,explain:'吸毒會上癮，嚴重損害健康，甚至失去生命。'},
+{type:'mc',q:'生病發燒時，以下哪項做法正確？',opts:['按時服藥並多休息','立即參加游泳班','不喝水','自行停藥'],ans:0,explain:'生病發燒要按時服藥、多休息、多喝水。'},
+{type:'tf',q:'藥物可以隨便放在床邊或廚房，方便拿取。',ans:false,explain:'藥物應放在陰涼乾爽、兒童拿不到的地方。'},
+{type:'tf',q:'服藥後可以立即做劇烈運動。',ans:false,explain:'服藥後應好好休息，不應立即做劇烈運動。'}
 ]},
 u2:{
 id:'u2',num:'第二單元',title:'我的家庭與社區',tag:'認識家庭角色、社區設施與服務',cls:'uc2',
@@ -232,24 +310,36 @@ review:[
 {t:'家庭成员的責任',d:'父母：工作、照顧子女、料理家務。子女：幫忙做家務、照顾弟妹、勤力讀書。大家互相尊重和體諒。'},
 {t:'社區設施',d:'社區有學校、圖書館、公園、醫院、消防局、警署、邮局、超市等，方便居民生活。'},
 {t:'社區服務',d:'消防員救火救人、警察維持治安、醫護人員治病救人、清潔工人保持環境整潔。每位社區工作者都值得尊重。'},
-{t:'守望相助',d:'鄰里之間要互相幫助、關心。遇到困難可以向鄰居、社工或有關機構求助。'}
+{t:'守望相助',d:'鄰里之間要互相幫助、關心。遇到困難可以向鄰居、社工或有關機構求助。'},
+{t:'情緒管理',d:'遇到不同事情會產生不同情緒。開心、興奮是正面情緒；緊張、失望、難過、生氣是負面情緒。遇到不如意的事，可以用積極的態度面對，向人傾訴、做運動、聽音樂來放鬆。'},
+{t:'友誼與尊重',d:'朋友之間要分享快樂、互相關心和支持。意見不同時要心平氣和商量；朋友犯錯要提點；自己誤會了朋友要誠懇道歉。幫助朋友要用正確方法：扶起跌倒的朋友、慰問生病的朋友；不要幫朋友作弊或借功課給他抄襲。也要尊重別人，不取笑別人的外表。'}
 ],
 questions:[
 {type:'mc',q:'以下哪項不是社區設施？',opts:['圖書館','消防局','私人花園','公園'],ans:2,explain:'私人花園不是公共社區設施。圖書館、消防局和公園都是社區設施。'},
 {type:'tf',q:'消防員的工作只是救火。',ans:false,explain:'消防員除了救火，還負責拯救被困人士、處理化學品洩漏、進行急救等。'},
 {type:'mc',q:'在家中，以下哪項是子女可以做的家務？',opts:['維修汽車','幫忙洗碗','經營公司','管理銀行'],ans:1,explain:'子女可以幫忙洗碗、執拾玩具、抹桌子等簡單家務。'},
-{type:'fill',q:'____是維持社會秩序的人員。',ans:'警察',explain:'警察負責維持治安、協助市民、處理案件。'},
+{type:'mc',q:'____是維持社會秩序的人員。',opts:['警察','消防員','老師','清潔工人'],ans:0,explain:'警察負責維持治安、協助市民、處理案件。'},
 {type:'mc',q:'生病時應該去哪里？',opts:['超市','醫院','公園','戲院'],ans:1,explain:'生病時應該去醫院或診所看醫生。'},
 {type:'tf',q:'鄰居之間應該互相幫助。',ans:true,explain:'守望相助是良好的社區精神，鄰居互相幫助能使社區更和諧。'},
 {type:'mc',q:'以下哪位社區工作者負責保持街道清潔？',opts:['老師','清潔工人','消防員','厨师'],ans:1,explain:'清潔工人負責打掃街道、收集垃圾，保持環境整潔。'},
 {type:'mc',q:'家庭中最重要的溝通方式是？',opts:['大聲争吵','互不理會','耐心傾聽和表達','各自玩手機'],ans:2,explain:'良好的家庭關係需要成員之間耐心溝通，互相傾理解和表達。'},
 {type:'tf',q:'我們應該關心和尊重朋友。',ans:true,explain:'要關心和尊重朋友，這是良好友情的基礎。'},
 {type:'mc',q:'跟朋友意見不同時，我們應怎樣做？',opts:['大聲争吵','心平氣和地商量','不再理會朋友','告訴老師'],ans:1,explain:'跟朋友意見不同時，應心平氣和地商量。'},
-{type:'fill',q:'看到朋友犯錯，我們應該主動_____他。',ans:'提點',explain:'要主動提點朋友，幫助他改正錯誤。'},
+{type:'mc',q:'看到朋友犯錯，我們應該主動_____他。',opts:['提點','責罵','取笑','隱瞞'],ans:0,explain:'要主動提點朋友，幫助他改正錯誤。'},
 {type:'tf',q:'我們不應答應朋友無理的要求。',ans:true,explain:'不應答應朋友無理的要求，要學會拒絕。'},
 {type:'mc',q:'把自己的意見坦白告訴朋友，有甚麼好處？',opts:['增加彼此的瞭解','讓朋友生氣','失去朋友','沒有好處'],ans:0,explain:'坦白溝通可增加彼此的瞭解。'},
 {type:'mc',q:'和朋友一起玩耍和學習，我們會有什麼感受？',opts:['感到快樂','感到傷心','感到生氣','感到害怕'],ans:0,explain:'與朋友一起會感到快樂。'},
-{type:'fill',q:'我們可以做運動和聽音樂來放鬆_____。',ans:'心情',explain:'做運動和聽音樂可放鬆心情。'}
+{type:'mc',q:'我們可以做運動和聽音樂來放鬆_____。',opts:['心情','身體','肌肉','功課'],ans:0,explain:'做運動和聽音樂可放鬆心情。'},
+{type:'mc',q:'以下哪項是負面情緒？',opts:['緊張','興奮','開心','感動'],ans:0,explain:'緊張、失望、難過、生氣都是負面情緒。'},
+{type:'mc',q:'遇到不如意的事情，應該用甚麼態度面對？',opts:['消極','積極','逃避','發脾氣'],ans:1,explain:'用積極的態度面對困難，會更容易找到解決方法。'},
+{type:'mc',q:'朋友之間除了分享快樂，還應該怎樣？',opts:['互相關心和支持','互不理會','比較成績','取笑對方'],ans:0,explain:'朋友之間要互相關心和支持。'},
+{type:'mc',q:'自己誤會了朋友，應該怎樣做？',opts:['誠懇道歉','假裝不知道','責怪朋友','不再來往'],ans:0,explain:'發現自己誤會朋友，要誠懇地向他道歉。'},
+{type:'mc',q:'以下哪項是幫助朋友的正確方法？',opts:['扶起跌倒的朋友','幫朋友作弊','借功課給朋友抄襲','取笑朋友'],ans:0,explain:'扶起跌倒的朋友、慰問生病的朋友才是正確的幫助方法。'},
+{type:'mc',q:'以下哪項是幫助朋友的錯誤方法？',opts:['慰問生病的朋友','扶起跌倒的朋友','幫朋友作弊','聆聽朋友心事'],ans:2,explain:'幫朋友作弊是錯誤的，不是真正幫助朋友。'},
+{type:'mc',q:'如果朋友取笑你的外表，你會有甚麼感受？',opts:['難過','高興','被稱讚','興奮'],ans:0,explain:'被取笑外表會感到難過，所以我們不應取笑別人。'},
+{type:'mc',q:'跟朋友意見不同時，應該怎樣做？',opts:['大聲爭吵','心平氣和地商量','不再理會朋友','立即絕交'],ans:1,explain:'意見不同時要心平氣和地商量。'},
+{type:'tf',q:'我們應該尊重別人，不取笑別人的外表。',ans:true,explain:'尊重別人，不取笑別人的外表，是好朋友應有的態度。'},
+{type:'tf',q:'幫助朋友作弊是正確的行為。',ans:false,explain:'幫助朋友作弊是錯誤的行為，會害了朋友。'}
 ]},
 u3:{
 id:'u3',num:'第三單元',title:'我們的環境',tag:'天氣、季節、動植物與環保',cls:'uc3',
@@ -258,13 +348,16 @@ review:[
 {t:'天氣現象',d:'晴天、陰天、下雨、打雷、颱風、霧霾。不同天氣需要穿不同的衣服，做不同的準備。'},
 {t:'植物的生長',d:'植物需要陽光、水分、空氣和土壤才能生長。植物有根、莖、葉、花、果實。光合作用製造食物。'},
 {t:'動物的世界',d:'動物分為哺乳類、鳥類、魚類、昆蟲等。香港常見動物有麻雀、流浪貓狗、蝴蝶、蜻蜓等。候鳥會隨季節遷徙。'},
-{t:'保護環境',d:'3R原則：Reduce（減少）、Reuse（重用）、Recycle（回收）。節約用水用電、減少使用膠袋、分類回收、種植樹木。'}
+{t:'保護環境',d:'3R原則：Reduce（減少）、Reuse（重用）、Recycle（回收）。節約用水用電、減少使用膠袋、分類回收、種植樹木。'},
+{t:'動物分類',d:'動物可按有沒有脊柱分為有脊柱動物（魚類、鳥類、哺乳類、爬行類、兩棲類）和無脊柱動物（昆蟲、水母、珊瑚、海膽等）。哺乳類用母乳餵養幼兒；鳥類有羽毛、用喙取食；魚類有鱗片、用鰓呼吸；昆蟲有三對腳、身體分頭胸腹。'},
+{t:'植物分類與用途',d:'植物分為有花植物和無花植物（如苔蘚、蕨類）。有花植物用花繁殖，結出果實和種子。喬木有明顯主幹；灌木較矮小、分枝多；攀援植物會攀附其他物體生長。植物各部分可製成食物、藥材、紙張、衣物、家具等。'},
+{t:'香港常見植物',d:'洋紫荊是香港市花，花期長，沒有果實；宮粉羊蹄甲有長形莢果，花朵呈粉紅色。兩種都是喬木，有明顯主幹。'}
 ],
 questions:[
 {type:'mc',q:'香港夏季的天氣通常是？',opts:['寒冷乾燥','炎熱多雨','涼爽少雨','潮濕多霧'],ans:1,explain:'香港夏季（6-8月）通常炎熱潮濕，雨水較多，有時會有颱風。'},
 {type:'tf',q:'植物只需要水就能生長。',ans:false,explain:'植物生長需要陽光、水分、空氣和土壤中的養分，缺一不可。'},
 {type:'mc',q:'以下哪項不是3R環保原則？',opts:['Reduce（減少）','Reuse（重用）','Recycle（回收）','Repeat（重複）'],ans:3,explain:'3R是Reduce（減少用量）、Reuse（重用物品）、Recycle（循環再造）。'},
-{type:'fill',q:'植物透過_____作用製造食物。',ans:'光合',explain:'植物利用陽光、二氧化碳和水進行光合作用，製造養分。'},
+{type:'mc',q:'植物透過_____作用製造食物。',opts:['光合','呼吸','蒸騰','消化'],ans:0,explain:'植物利用陽光、二氧化碳和水進行光合作用，製造養分。'},
 {type:'mc',q:'候鳥會因甚麼原因遷徙？',opts:['尋找食物和適合的氣候','逃避功課','玩耍','旅行'],ans:0,explain:'候鳥會隨著季節變化遷徙，尋找適合的氣候和充足的食物。'},
 {type:'tf',q:'秋天是香港最潮濕的季節。',ans:false,explain:'香港最潮濕的季節是春季，常有霧霾。秋天相對涼爽乾燥。'},
 {type:'mc',q:'以下哪種做法最環保？',opts:['用完即棄膠杯','自備環保袋購物','每天開長時間冷氣','把所有垃圾丟在一起'],ans:1,explain:'自備環保袋可減少使用膠袋，是最簡單的環保行動之一。'},
@@ -272,12 +365,36 @@ questions:[
 {type:'mc',q:'蜜蜂和蜻蜓頭上都各有一對甚麼？',opts:['眼睛','觸角','翅膀','腳'],ans:1,explain:'昆蟲頭上有觸角。'},
 {type:'tf',q:'松鼠和野豬生活在樹林中。',ans:true,explain:'松鼠和野豬生活在樹林中。'},
 {type:'mc',q:'昆蟲的身體分為哪三個部份？',opts:['頭、身、尾','頭、胸、腹','頭、頸、腳','頭、身体、尾'],ans:1,explain:'昆蟲身體分為頭、胸、腹三個部份。'},
-{type:'fill',q:'我們要_____動物資源，不要購買由動物皮毛製成的產品。',ans:'珍惜',explain:'要愛護和珍惜動物資源。'},
+{type:'mc',q:'我們要_____動物資源，不要購買由動物皮毛製成的產品。',opts:['珍惜','浪費','買賣','傷害'],ans:0,explain:'要愛護和珍惜動物資源。'},
 {type:'mc',q:'哪類動物會用鰓呼吸？',opts:['哺乳類','鳥類','魚類','昆蟲類'],ans:2,explain:'魚類用鰓呼吸。'},
 {type:'tf',q:'大熊貓前掌偽拇指可以用來抓住竹子。',ans:true,explain:'偽拇指幫助大熊貓抓住竹子。'},
 {type:'mc',q:'人們透過觀察甚麼動物發明了飛機？',opts:['蝴蝶','鳥','蜻蜓','蜜蜂'],ans:1,explain:'科學家觀察鳥類發明了飛機。'},
-{type:'fill',q:'現代人穿的泳衣是參考_____的皮膚特徵而設計的。',ans:'鯊魚',explain:'泳衣參考鯊魚皮膚設計。'},
-{type:'mc',q:'香港有一片國際公認的濕地，它在哪裡？',opts:['維多利亞港','米埔','太平山','大嶼山'],ans:1,explain:'米埔是香港著名濕地。'}
+{type:'mc',q:'現代人穿的泳衣是參考_____的皮膚特徵而設計的。',opts:['鯊魚','海豚','鯨魚','金魚'],ans:0,explain:'泳衣參考鯊魚皮膚設計。'},
+{type:'mc',q:'香港有一片國際公認的濕地，它在哪裡？',opts:['維多利亞港','米埔','太平山','大嶼山'],ans:1,explain:'米埔是香港著名濕地。'},
+{type:'mc',q:'以下哪種動物是無脊柱動物？',opts:['猴子','水母','豬','小丑魚'],ans:1,explain:'水母沒有脊柱，屬於無脊柱動物。'},
+{type:'mc',q:'以下哪組動物全部都有脊柱？',opts:['水母、珊瑚','小丑魚、猴子','海膽、豬','珊瑚、海膽'],ans:1,explain:'小丑魚和猴子都有脊柱；水母、珊瑚、海膽都沒有脊柱。'},
+{type:'mc',q:'鳥類有甚麼特徵？',opts:['用鰓呼吸','用母乳餵養幼兒','身體長有羽毛','用鰭游動'],ans:2,explain:'鳥類身體長有羽毛，用喙取食。'},
+{type:'mc',q:'昆蟲通常有幾對腳？',opts:['一對','兩對','三對','四對'],ans:2,explain:'昆蟲有三對腳，身體分為頭、胸、腹三部分。'},
+{type:'mc',q:'哺乳類怎樣餵養幼兒？',opts:['用母乳','用喙','用鰓','用花蜜'],ans:0,explain:'哺乳類用母乳餵養幼兒。'},
+{type:'mc',q:'哪種植物屬於灌木？',opts:['榕樹','黃蟬','爬牆虎','炮仗花'],ans:1,explain:'黃蟬是灌木；榕樹是喬木，爬牆虎和炮仗花是攀援植物。'},
+{type:'mc',q:'紅蘿蔔是植物的哪個部分？',opts:['根','葉','果實','花'],ans:0,explain:'紅蘿蔔是植物的根。'},
+{type:'mc',q:'椰菜花是植物的哪個部分？',opts:['花','根','種子','果實'],ans:0,explain:'椰菜花是植物的花。'},
+{type:'mc',q:'白菜是植物的哪個部分？',opts:['葉','根','花','果實'],ans:0,explain:'白菜是植物的葉。'},
+{type:'mc',q:'木瓜是植物的哪個部分？',opts:['果實','根','莖','葉'],ans:0,explain:'木瓜是植物的果實。'},
+{type:'mc',q:'馬鈴薯是植物的哪個部分？',opts:['莖','根','果實','花'],ans:0,explain:'馬鈴薯是植物的塊莖。'},
+{type:'mc',q:'苔蘚屬於哪類植物？',opts:['無花植物','有花植物','喬木','攀援植物'],ans:0,explain:'苔蘚沒有花，屬於無花植物。'},
+{type:'mc',q:'植物的根有甚麼用途？',opts:['吸收水分、抓緊泥土','製造食物','開花','結果'],ans:0,explain:'根能吸收水分和養分，並抓緊泥土固定植物。'},
+{type:'mc',q:'日常用的紙張主要由甚麼製成？',opts:['樹木','鐵','塑膠','棉花'],ans:0,explain:'日常用的紙張主要由樹木製成。'},
+{type:'mc',q:'蘆薈可製成甚麼？',opts:['護膚品','米飯','家具','樂器'],ans:0,explain:'蘆薈可製成護膚品。'},
+{type:'mc',q:'棉花可製成甚麼？',opts:['衣物','米飯','家具','肥皂'],ans:0,explain:'棉花可製成衣物。'},
+{type:'mc',q:'稻可製成甚麼？',opts:['米飯','衣物','家具','護膚品'],ans:0,explain:'稻可製成米飯。'},
+{type:'mc',q:'洋紫荊和宮粉羊蹄甲有甚麼相同之處？',opts:['都是喬木、有明顯主幹','都有果實','花朵都是白色','都沒有主幹'],ans:0,explain:'兩種都是喬木，有明顯主幹。'},
+{type:'mc',q:'以下哪項是攀援植物的特徵？',opts:['攀附在其他物體或植物上生長','有明顯主幹','沒有花','生長在水裏'],ans:0,explain:'攀援植物會攀附在其他物體或植物上生長。'},
+{type:'mc',q:'吸盤的發明和哪種海洋生物有關？',opts:['吸盤魚（䲟魚）','鯊魚','海豚','水母'],ans:0,explain:'吸盤的發明意念來自吸盤魚（䲟魚）的吸盤。'},
+{type:'tf',q:'水母、珊瑚和海膽都是無脊柱動物。',ans:true,explain:'牠們都沒有脊柱，屬於無脊柱動物。'},
+{type:'tf',q:'洋紫荊有果實。',ans:false,explain:'洋紫荊沒有果實；宮粉羊蹄甲才有長形莢果。'},
+{type:'tf',q:'植物只能作為食物，沒有其他用途。',ans:false,explain:'植物可製成藥材、紙張、衣物、家具等，用途很多。'},
+{type:'tf',q:'攀援植物會攀附其他物體生長。',ans:true,explain:'攀援植物會攀附在四周的物體或植物上生長。'}
 ]},
 u4:{
 id:'u4',num:'第四單元',title:'簡單科學',tag:'力、磁力、水循環、光與影',cls:'uc4',
@@ -291,16 +408,16 @@ review:[
 questions:[
 {type:'mc',q:'以下哪對磁極會互相吸引？',opts:['北極和北極','南極和南極','北極和南極','以上都不會'],ans:2,explain:'磁鐵的異極（北極和南極）會互相吸引，同極會互相排斥。'},
 {type:'tf',q:'影子的形成需要光源、物體和屏幕。',ans:true,explain:'光被不透明物體擋住後，在屏幕（如地面、牆壁）上形成影子。'},
-{type:'fill',q:'水循環中，水變成水蒸氣的過程叫做_____。',ans:'蒸發',explain:'蒸發是水受熱變成水蒸氣的過程，是水循環的重要步驟。'},
+{type:'mc',q:'水循環中，水變成水蒸氣的過程叫做_____。',opts:['蒸發','凝結','降水','流動'],ans:0,explain:'蒸發是水受熱變成水蒸氣的過程，是水循環的重要步驟。'},
 {type:'mc',q:'以下哪種是簡單機械？',opts:['玩具車','滑輪','計算機','時鐘'],ans:1,explain:'滑輪是六種簡單機械之一，可以改變力的方向，幫助我們搬運重物。'},
 {type:'tf',q:'磁力可以隔著物體產生作用。',ans:true,explain:'磁力能穿過紙張、塑膠等非金屬物體產生作用。'},
 {type:'mc',q:'用力推一個重箱子但推不動，是因為甚麼力的阻礙？',opts:['磁力','摩擦力','電力','地心吸力'],ans:1,explain:'箱子和地面之間的摩擦力阻礙了箱子移動。在箱子下放圓棍可減少摩擦。'},
 {type:'mc',q:'太陽光下，一棵樹的影子在上午會指向哪個方向？',opts:['西方','東方','北方','不會有影子'],ans:0,explain:'上午太陽在東方，影子會在物體的相反方向，即西方。'},
-{type:'fill',q:'磁鐵的兩端稱為_____極。',ans:'磁',explain:'磁鐵的兩端稱為磁極，分為北極（N）和南極（S）。'},
+{type:'mc',q:'磁鐵的兩端稱為_____極。',opts:['磁','電','正','負'],ans:0,explain:'磁鐵的兩端稱為磁極，分為北極（N）和南極（S）。'},
 {type:'mc',q:'地球最主要的熱來自哪裏？',opts:['月亮','太陽','星星','地球內部'],ans:1,explain:'地球主要熱能來自太陽。'},
 {type:'tf',q:'物體受熱時，温度會上升。',ans:true,explain:'物體受熱温度上升，遇冷温度下降。'},
 {type:'mc',q:'以下哪種是不良的導熱體？',opts:['銅鑰匙','鐵叉','木梳子','鋁鍋'],ans:2,explain:'木是不良導熱體，金屬是優良導熱體。'},
-{type:'fill',q:'植物的根除了抓緊泥土外，亦能吸收泥土裏的_____和養分。',ans:'水分',explain:'根吸收水分和養分。'},
+{type:'mc',q:'植物的根除了抓緊泥土外，亦能吸收泥土裏的_____和養分。',opts:['水分','陽光','空氣','溫度'],ans:0,explain:'根吸收水分和養分。'},
 {type:'mc',q:'香港哪個部門負責觀測和預報天氣？',opts:['消防局','天文台','警察局','醫院'],ans:1,explain:'香港天文台負責天氣預報。'},
 {type:'tf',q:'凹陷的乒乓球放入熱水中會回復原狀，因為空氣受熱膨脹。',ans:true,explain:'空氣受熱膨脹，使乒乓球回復原狀。'},
 {type:'mc',q:'大部分的煮食用具都是用甚麼物料製造？',opts:['塑膠','木','金屬','紙'],ans:2,explain:'金屬是良好導熱體，能有效傳熱煮熟食物。'}
@@ -312,24 +429,28 @@ review:[
 {t:'香港節日',d:'農曆新年（春節）、中秋節（賞月、燈籠）、端午節（龍舟）、重陽節（登高）、聖誕節等。不同節日有不同習俗。'},
 {t:'香港文化',d:'香港是中西文化交汇的城市。粵語為主要語言，也有英語。飲茶、點心、舞獅、長洲太平清醮都是本地文化。'},
 {t:'交通與運輸',d:'香港交通便利：港鐵、巴士、電車、小輪、的士、纜車。八達通卡可乘搭大部分交通工具。'},
-{t:'香港歷史小知識',d:'香港從前是小漁村，後來發展成為國際都市。1997年7月1日回歸中國，實行「一國兩制」。'}
+{t:'香港歷史小知識',d:'香港從前是小漁村，後來發展成為國際都市。1997年7月1日回歸中國，實行「一國兩制」。'},
+{t:'香港市花與時事',d:'洋紫荊是香港市花。2024年中央政府送贈香港一對大熊貓；2024年是中華人民共和國成立75周年。'}
 ],
 questions:[
 {type:'mc',q:'以下哪個是香港的地標？',opts:['長城','天壇大佛','富士山','自由神像'],ans:1,explain:'天壇大佛位於香港大嶼山，是香港著名地标之一。'},
 {type:'tf',q:'中秋節的傳統習俗包括賞月和吃月餅。',ans:true,explain:'中秋節在農曆八月十五，家人團聚賞月、吃月餅、提燈籠是主要習俗。'},
 {type:'mc',q:'香港回歸中國的日期是？',opts:['1997年7月1日','2000年1月1日','1949年10月1日','2020年7月1日'],ans:0,explain:'1997年7月1日香港回歸中國，結束英國管治。'},
-{type:'fill',q:'在香港乘搭公共交通工具，通常使用_____卡。',ans:'八達通',explain:'八達通卡是一種電子付費卡，可用於港鐵、巴士、便利店等。'},
+{type:'mc',q:'在香港乘搭公共交通工具，通常使用_____卡。',opts:['八達通','信用卡','會員','電話'],ans:0,explain:'八達通卡是一種電子付費卡，可用於港鐵、巴士、便利店等。'},
 {type:'mc',q:'以下哪種不是香港的傳統節日習俗？',opts:['划龍舟','吃湯圓','賞櫻花','舞獅'],ans:2,explain:'賞櫻花是日本的傳統活動。划龍舟（端午節）、吃湯圓（冬至）、舞獅（新年）都是香港習俗。'},
 {type:'mc',q:'香港的主要交通工具有很多，以下哪項是正確的？',opts:['港鐵、巴士、電車、小輪','只有港鐵','只有巴士和的士','火車和飛機'],ans:0,explain:'香港有多種交通工具：港鐵、巴士、電車、小輪、的士、纜車等。'},
 {type:'tf',q:'維多利亞港是世界上最著名的海港之一。',ans:true,explain:'維多利亞港位於香港島和九龍之間，以美景聞名，「香港夜景」是世界三大夜景之一。'},
 {type:'mc',q:'以下哪個節日在農曆正月初一？',opts:['中秋節','端午節','農曆新年','重陽節'],ans:2,explain:'農曆正月初一是農曆新年（春節），是中國人最重要的傳統節日。'},
-{type:'fill',q:'香港有很多_____，例如中環的大館和旺角的雷生春。',ans:'古蹟',explain:'香港有許多歷史古蹟。'},
+{type:'mc',q:'香港有很多_____，例如中環的大館和旺角的雷生春。',opts:['古蹟','公園','商場','學校'],ans:0,explain:'香港有許多歷史古蹟。'},
 {type:'mc',q:'香港太空館的外形設計像甚麼？',opts:['方形容器','半蛋形','圓形','三角形'],ans:1,explain:'香港太空館外形像半蛋形。'},
 {type:'tf',q:'北京是中國的首都。',ans:true,explain:'北京是中國首都。'},
 {type:'mc',q:'大峽谷是哪個國家的旅遊地點？',opts:['中國','日本','美國','英國'],ans:2,explain:'大峽谷在美國。'},
-{type:'fill',q:'我們到外地旅遊時要尊重當地的_____。',ans:'文化',explain:'旅遊要尊重當地文化。'},
+{type:'mc',q:'我們到外地旅遊時要尊重當地的_____。',opts:['文化','食物','天氣','語言'],ans:0,explain:'旅遊要尊重當地文化。'},
 {type:'mc',q:'以下哪個不是中國的旅遊景點？',opts:['故宮','龍門石窟','羅浮宮','兵馬俑'],ans:2,explain:'羅浮宮在法國，不是中國的旅遊景點。'},
-{type:'tf',q:'中國有56個民族，各有不同的風俗習慣。',ans:true,explain:'中國有56個民族。'}
+{type:'tf',q:'中國有56個民族，各有不同的風俗習慣。',ans:true,explain:'中國有56個民族。'},
+{type:'mc',q:'2024年9月，中央政府送贈香港哪種珍貴動物？',opts:['熊貓','金絲猴','豹貓','棕熊'],ans:0,explain:'2024年中央政府送贈香港一對大熊貓。'},
+{type:'mc',q:'2024年是中華人民共和國成立多少周年？',opts:['72周年','73周年','74周年','75周年'],ans:3,explain:'中華人民共和國在1949年成立，2024年是75周年。'},
+{type:'tf',q:'洋紫荊是香港的市花。',ans:true,explain:'洋紫荊是香港市花。'}
 ]},
 u6:{
 id:'u6',num:'第六單元',title:'安全與公民',tag:'道路安全、防火、守法與公德',cls:'uc6',
@@ -343,21 +464,155 @@ review:[
 questions:[
 {type:'mc',q:'過馬路時，正確的做法是？',opts:['直接衝過馬路','低頭看手機過馬路','停、望、聽、行','閉著眼過馬路'],ans:2,explain:'過馬路要「停、望、聽、行」：先停下、左右望、聽有沒有車、安全時才過。'},
 {type:'tf',q:'發生火災時應該坐電梯逃生。',ans:false,explain:'發生火災時絕對不能坐電梯，因為電梯可能停電困住你。應走逃生梯離開。'},
-{type:'fill',q:'遇到緊急情況可以打_____報警求助。',ans:'999',explain:'在香港，遇到緊急情況（火災、急救、罪案）可以打999求助。'},
+{type:'mc',q:'遇到緊急情況可以打_____報警求助。',opts:['999','911','112','100'],ans:0,explain:'在香港，遇到緊急情況（火災、急救、罪案）可以打999求助。'},
 {type:'mc',q:'以下哪項是良好的公德行為？',opts:['在圖書館大聲說話','排隊等候','亂扔垃圾','破壞公物'],ans:1,explain:'排隊等候是基本的公德行為，尊重他人也讓秩序更好。'},
 {type:'tf',q:'可以用濕手觸摸電器開關。',ans:false,explain:'濕手觸摸電器會有觸電的危險，一定要用乾的手操作電器。'},
 {type:'mc',q:'發生火災時應該怎樣移動？',opts:['站直跑','趴在地上爬行','跳窗戶','站著不動'],ans:1,explain:'火災時煙霧會上升，彎腰或趴下爬行可以避免吸入濃煙。'},
 {type:'mc',q:'在學校裡，以下哪項是守規則的行為？',opts:['上課時玩遊戲','排隊打飯','欺負同學','在走廊奔跑'],ans:1,explain:'排隊打飯是遵守學校規則的好行為。'},
-{type:'fill',q:'過馬路時要走_____設施。',ans:'行人過路',explain:'過馬路要使用行人天橋、隧道或斑馬線等行人過路設施，比較安全。'},
+{type:'mc',q:'過馬路時要走_____設施。',opts:['行人過路','行車','遊樂','消防'],ans:0,explain:'過馬路要使用行人天橋、隧道或斑馬線等行人過路設施，比較安全。'},
 {type:'mc',q:'哪種犬隻能協助搜尋毒品的工作？',opts:['導盲犬','警犬','寵物犬','牧羊犬'],ans:1,explain:'警犬協助警方搜尋毒品。'},
 {type:'tf',q:'我們應該遠離毒品，杜絕吸毒帶來的禍害。',ans:true,explain:'要遠離毒品，保護自己。'},
 {type:'mc',q:'長期過量喝酒會導致哪個部位出血？',opts:['腦部','胃部','心臟','肺部'],ans:1,explain:'過量喝酒導致胃部出血。'},
-{type:'fill',q:'遇到緊急情況可以打_____報警求助。',ans:'999',explain:'在香港，遇到緊急情況可以打999求助。'},
 {type:'mc',q:'能協助視障人士引路的狗隻是？',opts:['警犬','導盲犬','牧羊犬','寵物犬'],ans:1,explain:'導盲犬協助視障人士引路。'},
 {type:'tf',q:'我們遊覽公園時要注意安全。',ans:true,explain:'遊覽公園要注意安全。'},
 {type:'mc',q:'以下哪些是正確的服藥方法？',opts:['用牛奶送服','依指示分量服藥','中西藥混合服用','用果汁送服'],ans:1,explain:'應依指示的分量服藥，用開水送服。'}
 ]},
 quiz:{id:'quiz',num:'模擬小測',title:'常識小測驗',tag:'綜合六個單元',cls:'ucm',questions:[]}
+};
+
+// EXAM PAPERS — adapted from the two P.3 first-term exam papers (all answers are tap-only)
+var PAPERS={
+A:{
+id:'paperA',code:'A',cls:'pa',title:'段考模擬卷 A',tag:'2026-27 最新段考',
+sub:'小三常識科 · 第一段考 · 建議 45 分鐘',total:100,
+note:'根據青衣主恩小學 2026-27 年度第一段考卷改編，已移除姓名、班別和分數等個人資料。所有答案點選作答，不用打字。',
+sections:[
+{type:'wordbank',label:'一',title:'供詞填充題',per:2,
+ bank:['分享','鰭','手指','觀賞','負面','正面','保護色','道歉','疾病','瀕危','標籤','變質'],
+ items:[
+  {q:'我們把藥物儲存在不適當的地方，藥物容易____。',ans:'變質'},
+  {q:'我們應該根據藥物____上的指示服藥。',ans:'標籤'},
+  {q:'吸煙會使____和牙齒變黃。',ans:'手指'},
+  {q:'長期吸煙會增加患上嚴重____的機會。',ans:'疾病'},
+  {q:'我們遇到不如意的事情，可能會產生____情緒。',ans:'負面'},
+  {q:'朋友之間除了____快樂外，還應該互相關心和支持。',ans:'分享'},
+  {q:'穿山甲是一種____動物。',ans:'瀕危'},
+  {q:'軍人迷彩服的發明意念是來自動物的____。',ans:'保護色'},
+  {q:'如果你發現自己誤會了朋友，你應該誠懇地向他____。',ans:'道歉'},
+  {q:'公園裏的植物可以供人____，使人心曠神怡。',ans:'觀賞'}
+ ]},
+{type:'mc',label:'二',title:'選擇題',per:2,items:[
+ {q:'以下哪項是西醫特有的診治方法？',opts:['建議病人多休息','病人須準時服藥','病人到配藥處取藥水','建議病人多喝水'],ans:2,explain:'到配藥處取藥水是西醫診所常見的流程。'},
+ {q:'以下哪項是病人正確服藥的方法？',opts:['用牛奶送服藥丸','服用過期的藥丸','依照醫生的指示服藥','每次多喝五茶匙藥水'],ans:2,explain:'要依照醫生指示服藥，並用開水送服。'},
+ {q:'游泳比賽即將舉行，美欣感到很緊張，小玲應該怎樣幫助美欣？',opts:['取笑她','鼓勵她參加比賽','勸她退出比賽','叫她停止參加游泳訓練'],ans:1,explain:'鼓勵和支持可以幫助朋友面對緊張。'},
+ {q:'以下哪項是鳥類的特徵？',opts:['用鰓呼吸','用母乳餵養幼兒','用鰭游動','身體長有羽毛'],ans:3,explain:'鳥類身體長有羽毛，用喙取食。'},
+ {q:'以下哪種動物能為失明人士引路？',opts:['導盲犬','小白鷺','盧氏小樹蛙','野豬'],ans:0,explain:'導盲犬能協助視障人士引路。'},
+ {q:'哪種植物屬於灌木？',opts:['爬牆虎','榕樹','炮仗花','黃蟬'],ans:3,explain:'黃蟬是灌木；榕樹是喬木，爬牆虎和炮仗花是攀援植物。'},
+ {q:'根據本港控酒法例，禁止店鋪賣酒予多少歲的人士？',opts:['18歲以下人士','18歲以上人士','25歲以上人士','30歲以上人士'],ans:0,explain:'香港法例禁止店鋪售賣酒精飲品給18歲以下人士。'},
+ {q:'以下哪項是長期過量喝酒對身體器官造成的傷害？',opts:['I 和 II','II 和 III','I 和 III','I、II 和 III'],ans:3,explain:'長期過量喝酒會令腦部受損、引致肝癌和胃出血。'}
+ ]},
+{type:'match',label:'三',title:'配對題',per:2,groups:[
+ {title:'甲. 以下動物屬於甚麼類別？（6% @2%）',per:2,left:['蜻蜓','小丑魚','野豬'],right:['鳥類','昆蟲類','魚類','哺乳類'],answers:[1,2,3]},
+ {title:'乙. 以下食物來自植物的哪個部分？（8% @2%）',per:2,left:['紅蘿蔔','橙','白菜','椰菜花'],right:['種子','根','葉','果實','花'],answers:[1,3,2,4]}
+ ]},
+{type:'mc',label:'四',title:'簡答題（點選答案）',per:2,items:[
+ {q:'日常使用的紙張是由哪種植物製成？',opts:['樹木','棉花','蘆薈','稻'],ans:0,explain:'紙張主要由樹木製成。'},
+ {q:'植物的根除了可吸收泥土裏的水分外，還有甚麼用途？',opts:['抓緊泥土、固定植物','製造食物','開花','吸引昆蟲'],ans:0,explain:'根能吸收水分和養分，並抓緊泥土固定植物。'},
+ {q:'服藥後出現不良反應，我們應該怎樣做？',opts:['立即停藥並求醫','繼續服藥','加倍服藥','用果汁送服'],ans:0,explain:'出現不良反應要立即停藥，並告訴家長或求醫。'},
+ {q:'人們使用的吸盤和哪種海洋生物的身體特徵相似？',opts:['吸盤魚（䲟魚）','鯊魚','海豚','水母'],ans:0,explain:'吸盤的發明意念來自吸盤魚（䲟魚）的吸盤。'},
+ {q:'苔蘚屬於哪種類別的植物？',opts:['無花植物','有花植物','喬木','攀援植物'],ans:0,explain:'苔蘚沒有花，屬於無花植物。'}
+ ]},
+{type:'classify',label:'五',title:'看圖判斷題',per:1,groups:[
+ {title:'甲. 以下哪些是有脊柱動物？哪些是無脊柱動物？（6% @1%）',per:1,cats:['有脊柱動物','無脊柱動物'],items:[
+  {t:'水母',e:'🪼',ans:1},{t:'小丑魚',e:'🐠',ans:0},{t:'珊瑚',e:'🪸',ans:1},
+  {t:'猴子',e:'🐒',ans:0},{t:'海膽',e:'🦔',ans:1},{t:'豬',e:'🐖',ans:0}
+ ]},
+ {title:'乙. 以下哪些是幫助朋友的正確方法？哪些是錯誤方法？（4% @1%）',per:1,cats:['正確方法','錯誤方法'],items:[
+  {t:'扶起跌倒的朋友',e:'🤝',ans:0},{t:'幫助朋友作弊',e:'📝',ans:1},
+  {t:'借功課給朋友抄襲',e:'📚',ans:1},{t:'慰問生病的朋友',e:'💐',ans:0}
+ ]}
+ ]},
+{type:'venn',label:'六',title:'比較異同題',per:2,leftTitle:'洋紫荊',rightTitle:'宮粉羊蹄甲',
+ intro:'把代表答案的英文字母填寫在溫氏圖內。（答案不可重複使用。）（10% @2%）',
+ statements:['A. 花期由1月至12月。','B. 植物有果實。','C. 植物有明顯主幹。','D. 花朵呈粉紅色。','E. 植物沒有果實。'],
+ answers:['both','right','both','right','left']},
+{type:'mc',label:'七',title:'生活情境題',per:2,items:[
+ {pre:'甲. 圖(一)：永康收到中文科考試成績不合格。圖(二)：永康說：「只要我努力溫習，必定取得好成績。」',q:'圖(一)中，永康收到中文科考試成績時，他的心情是怎樣的？',opts:['感到生氣','感到高興','感到失望'],ans:2,explain:'考試成績不合格，永康感到失望。'},
+ {pre:'甲. 圖(一)：永康收到中文科考試成績不合格。圖(二)：永康說：「只要我努力溫習，必定取得好成績。」',q:'圖(二)中，永康怎樣面對困難？',opts:['消極面對','積極面對','回家睡覺'],ans:1,explain:'永康努力溫習，是積極面對困難。'},
+ {pre:'乙. 羽毛球場：雪盈問：「我可以跟你們一起玩嗎？」子琪說：「你這麼胖會拖累我們的，我們不想和你一起玩！」',q:'雪盈聽到子琪這樣說，她會有甚麼感受？',opts:['感到難過','感到高興','感到被稱讚'],ans:0,explain:'被人取笑外表，雪盈會感到難過。'},
+ {pre:'乙. 羽毛球場：雪盈問：「我可以跟你們一起玩嗎？」子琪說：「你這麼胖會拖累我們的，我們不想和你一起玩！」',q:'子琪有甚麼地方做得不對？',opts:['她沒有完成家課','她借錢給雪盈','她不尊重別人'],ans:2,explain:'取笑別人的外表是不尊重別人。'},
+ {pre:'乙. 羽毛球場：雪盈問：「我可以跟你們一起玩嗎？」子琪說：「你這麼胖會拖累我們的，我們不想和你一起玩！」',q:'如果你是雪盈的朋友，你會說甚麼來安慰她？',opts:['這是一件小事，你不必難過。','不要難過，我陪你一起打羽毛球吧。','你太胖了，你找另一位同學玩吧。'],ans:1,explain:'陪伴和鼓勵是最好的安慰。'}
+ ]},
+{type:'mc',label:'八',title:'問答題（點選答案）',per:2,items:[
+ {q:'我們應該將藥物儲存在甚麼地方？',opts:['陰涼乾爽、兒童拿不到的地方','廚房爐邊','窗邊陽光直射','雪櫃冰格'],ans:0,explain:'藥物應儲存在陰涼乾爽、兒童拿不到的地方。'},
+ {q:'如果有人引誘你喝酒，你會怎樣做？',opts:['堅決拒絕','一起喝','嘗試少少','隱瞞家人'],ans:0,explain:'要堅決拒絕喝酒的引誘。'},
+ {q:'子欣想在郊野公園內抱抱松鼠，為甚麼這是不對的想法？',opts:['松鼠是野生動物，可能會咬人或抓傷人','松鼠很可愛','松鼠喜歡被人抱','松鼠沒有牙齒'],ans:0,explain:'野生動物可能受驚或咬人，我們不應打擾牠們。'},
+ {q:'攀援植物有甚麼特徵？',opts:['攀附在其他物體或植物上生長','有明顯主幹','沒有葉','生長在水裏'],ans:0,explain:'攀援植物會攀附在四周的物體或植物上生長。'},
+ {q:'吸食毒品有甚麼禍害？',opts:['嚴重損害健康，甚至死亡','令人更聰明','令成績進步','令人長高'],ans:0,explain:'吸毒會上癮，嚴重損害健康，甚至失去生命。'}
+ ]}
+]},
+B:{
+id:'paperB',code:'B',cls:'pb',title:'段考模擬卷 B',tag:'舊卷節錄',
+sub:'小三常識科 · 第一段考 · 第1–9節',total:90,
+note:'舊卷只拍到第1–6頁（第1–9節，共90分），最後一節問答題未拍攝。已把部分時事題的年份寫清楚，方便温習。',
+sections:[
+{type:'wordbank',label:'一',title:'供詞填充題',per:2,
+ bank:['閱讀','稀有','情緒','繁殖','積極','空氣清新','嚴重疾病','負面','藥材','導盲犬','乾爽','誤服'],
+ items:[
+  {q:'吃藥前，我們要仔細____藥物標籤上的資料。',ans:'閱讀'},
+  {q:'正確儲存藥物，可以避免被別人____藥物。',ans:'誤服'},
+  {q:'我們遇到不同的事情，會產生不同的____。',ans:'情緒'},
+  {q:'有花植物能夠利用花來____下一代。',ans:'繁殖'},
+  {q:'有些植物可以加工製成不同的食品，也可作為____。',ans:'藥材'},
+  {q:'在社區多種植植物可以使____。',ans:'空氣清新'},
+  {q:'____可以幫助失明人士照顧自己的起居生活。',ans:'導盲犬'},
+  {q:'我們不應使用由____動物製成的產品。',ans:'稀有'},
+  {q:'我們遇到不如意的事情，應該以____的態度面對。',ans:'積極'},
+  {q:'長期吸煙會增加患上____的機會。',ans:'嚴重疾病'}
+ ]},
+{type:'mc',label:'二',title:'選擇題',per:2,items:[
+ {q:'服藥後出現不良反應，應該怎樣做才正確？',opts:['繼續服藥','減少服藥分量','增加服藥次數','立即停止服藥'],ans:3,explain:'出現不良反應應立即停止服藥，並求醫。'},
+ {q:'以下哪項屬於濫用藥物的行為？',opts:['不隨便服用成藥','長期服用不必要的藥物','到診所打預防針','依醫生指示服藥'],ans:1,explain:'長期服用不必要的藥物屬於濫用藥物。'},
+ {q:'香港法例規定不可以售賣酒精飲品給甚麼人？',opts:['18歲以上人士','20歲以上人士','18歲以下人士','20歲以下人士'],ans:2,explain:'香港禁止售賣酒精飲品給18歲以下人士。'},
+ {q:'以下哪項是吸煙的禍害？',opts:['失去知覺','神智不清','肺功能減弱','產生幻覺'],ans:2,explain:'吸煙會減弱肺功能，危害健康。'},
+ {q:'以下哪項是負面情緒？',opts:['緊張','興奮','開心','感動'],ans:0,explain:'緊張是負面情緒。'},
+ {q:'以下哪項是喝酒的害處？',opts:['引致肺炎','經常腹瀉','經常流鼻水','失去判斷力'],ans:3,explain:'喝酒會令人失去判斷力。'},
+ {q:'以下哪項不適合跟朋友分享？',opts:['玩具','毛巾','圖書','文具'],ans:1,explain:'毛巾是個人衞生用品，不適合與人分享。'},
+ {q:'以下哪些動物沒有脊柱？',opts:['I 和 II','I 和 III','II 和 III','I、II 和 III'],ans:1,explain:'蝸牛和海參沒有脊柱；麻雀有脊柱。'}
+ ]},
+{type:'match',label:'三',title:'配對題',per:2,groups:[
+ {title:'甲. 以下類別的動物各有甚麼特徵？（8% @2%）',per:2,left:['鳥類','魚類','昆蟲類','哺乳類'],right:['用母乳餵養幼兒','有三對腳','身上通常長有鱗片','有三對翅膀','用喙取食'],answers:[4,2,1,0]},
+ {title:'乙. 豬的不同部分能夠做成甚麼？（6% @2%）',per:2,left:['豬皮','豬糞','豬油'],right:['刷子','皮革','肥皂','肥料'],answers:[1,3,2]}
+ ]},
+{type:'mc',label:'四',title:'新聞時事題',per:2,items:[
+ {q:'2024年9月，中央政府送贈香港哪種珍貴動物？',opts:['金絲猴','熊貓','豹貓','棕熊'],ans:1,explain:'2024年中央政府送贈香港一對大熊貓。'},
+ {q:'2024年是中華人民共和國成立多少周年？',opts:['七十二周年','七十三周年','七十四周年','七十五周年'],ans:3,explain:'中華人民共和國在1949年成立，2024年是75周年。'}
+ ]},
+{type:'mc',label:'五',title:'簡答題（點選答案）',per:2,items:[
+ {q:'木瓜屬於植物的哪個部分？',opts:['果實','根','莖','葉'],ans:0,explain:'木瓜是植物的果實。'},
+ {q:'馬鈴薯屬於植物的哪個部分？',opts:['莖','根','果實','花'],ans:0,explain:'馬鈴薯是植物的塊莖。'},
+ {q:'哪種動物協助警察執行巡邏任務？',opts:['警犬','導盲犬','寵物犬','牧羊犬'],ans:0,explain:'警犬會協助警察執行巡邏和搜索任務。'},
+ {q:'如有朋友引誘你吸煙，你應該怎樣做才對？',opts:['堅決拒絕','嘗試一次','一起吸','隱瞞家人'],ans:0,explain:'要堅決拒絕吸煙的引誘。'},
+ {q:'長期吸毒除了會嚴重損害健康，還會對牙齒造成甚麼影響？',opts:['牙齒變黃、蛀牙或脫落','牙齒變白','牙齒變長','牙齒更堅固'],ans:0,explain:'吸毒會令牙齒變黃、蛀牙，甚至脫落。'}
+ ]},
+{type:'venn',label:'六',title:'比較異同題',per:2,leftTitle:'洋紫荊',rightTitle:'宮粉羊蹄甲',
+ intro:'把代表答案的英文字母填寫在溫氏圖內。（答案不可重複使用。）（8% @2%）',
+ statements:['A. 喬木植物。','B. 花朵呈紫紅色。','C. 有長形莢果。','D. 花期1至12月。'],
+ answers:['both','left','right','both']},
+{type:'classify',label:'七',title:'看圖判斷題',per:2,groups:[
+ {title:'朋友做以下事情，哪些是我們應該支持的？哪些是不應該支持的？（8% @2%）',per:2,cats:['應該支持','不應該支持'],items:[
+  {t:'做運動',e:'🏃',ans:0},{t:'喝酒',e:'🍺',ans:1},{t:'學繪畫',e:'🎨',ans:0},{t:'偷東西',e:'🕵️',ans:1}
+ ]}
+ ]},
+{type:'match',label:'八',title:'看圖配對題',per:1,groups:[
+ {title:'以下植物各有甚麼用途？（4% @1%）',per:1,left:['可製成護膚品','可製成衣物','可製成家具','可製成米飯'],right:['棉花','樹木','蘆薈','稻'],answers:[2,0,1,3]}
+ ]},
+{type:'mc',label:'九',title:'生活情境題',per:2,items:[
+ {pre:'王醫生：「你發燒了，回家後要按時服藥和休息。」家文：「我只要按時服藥，不用休息，應該可以參加游泳班了。」',q:'右圖中，家文的做法有甚麼不對？',opts:['沒有看醫生','沒有按時服藥','服藥後沒有好好休息'],ans:2,explain:'家文服藥後沒有好好休息，還想參加游泳班。'},
+ {pre:'王醫生：「你發燒了，回家後要按時服藥和休息。」家文：「我只要按時服藥，不用休息，應該可以參加游泳班了。」',q:'家文這樣做會有甚麼後果？',opts:['即時康復','加重病情','加快康復'],ans:1,explain:'生病不休息會加重病情。'},
+ {pre:'王醫生：「你發燒了，回家後要按時服藥和休息。」家文：「我只要按時服藥，不用休息，應該可以參加游泳班了。」',q:'家文如想改善病情，他應該怎樣做？',opts:['I 和 II','II 和 III','I、II 和 III'],ans:2,explain:'吃容易消化的食物、多休息、多喝開水都有助改善病情。'}
+ ]}
+]}
 };
 
 // STATE
@@ -383,7 +638,8 @@ function confetti(){var c=['#ff8fab','#06d6a0','#4d96ff','#ffb703','#9b5de5','#f
 function showScreen(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById('screen-'+id);if(el)el.classList.add('active')}
 
 function goHome(){
-  S.cur=null;S.rq=[];S.ri=0;S.pts=[0,0];S.turn=0;
+  S.cur=null;S.rq=[];S.ri=0;S.pts=[0,0];S.turn=0;E=null;
+  document.getElementById('tbTitle').textContent='小三常識科學習遊戲';
   showScreen('home');renderHome();updateScoreline()}
 
 function setMode(m){
@@ -396,6 +652,16 @@ function setMode(m){
 function saveNames(){
   S.names[0]=document.getElementById('name1').value||'爸爸';
   S.names[1]=document.getElementById('name2').value||'孩子';
+}
+function quickName(which,name){
+  var el=document.getElementById('name'+which);
+  if(el){el.value=name;saveNames();}
+}
+function maxStars(){return 15}
+function paperStarsHTML(pid){
+  var got=S.stars[pid]||0;var h='';
+  for(var i=0;i<3;i++)h+='<span class="'+(i<got?'got':'off')+'">★</span>';
+  return h;
 }
 
 function renderHome(){
@@ -414,7 +680,18 @@ function renderHome(){
     h+='</div>';
   });
   g.innerHTML=h;
+  var pg=document.getElementById('paperGrid');var ph='';
+  ['A','B'].forEach(function(k){
+    var p=PAPERS[k];var best=S.stars[p.id]||0;
+    ph+='<div class="paper-card '+p.cls+'" onclick="enterPaper(\''+k+'\')">';
+    ph+='<span class="p-tag">'+p.tag+'</span><h3>'+p.title+'</h3>';
+    ph+='<div class="p-meta">'+p.sub+'<br>'+(k==='A'?'8節 · 100分':'9節 · 90分')+' · 最佳成績：'+(best?best+' / 3 星':'未挑戰')+'</div>';
+    ph+='<div class="p-stars">'+paperStarsHTML(p.id)+'</div>';
+    ph+='</div>';
+  });
+  pg.innerHTML=ph;
   document.getElementById('totalStars').textContent=totalStars();
+  document.getElementById('maxStars').textContent=maxStars();
 }
 
 function enterUnit(k){
@@ -580,17 +857,420 @@ function showResult(){
 function showStars(){
   showScreen('stars');
   var keys=['u1','u2','u3','u4','u5','u6','quiz'];
-  var h='<tr><th>單元</th><th>星星</th><th>狀態</th></tr>';
+  var h='<tr><th>項目</th><th>星星</th><th>狀態</th></tr>';
   var total=0;
   keys.forEach(function(k){
-    var u=DATA[k];var got=S.stars[k]||0;var max=k==='quiz'?3:1;
+    var u=DATA[k];var got=S.stars[k]||0;var mx=k==='quiz'?3:1;
     total+=got;
-    var st='';for(var i=0;i<max;i++)st+='<span class="'+(i<got?'got':'no')+'">★</span>';
-    h+='<tr><td>'+u.title+'</td><td>'+st+'</td><td>'+(got>=max?'已完成':'未完成')+'</td></tr>';
+    var st='';for(var i=0;i<mx;i++)st+='<span class="'+(i<got?'got':'no')+'">★</span>';
+    h+='<tr><td>'+u.title+'</td><td>'+st+'</td><td>'+(got>=mx?'已完成':'未完成')+'</td></tr>';
+  });
+  ['A','B'].forEach(function(k){
+    var p=PAPERS[k];var got=S.stars[p.id]||0;total+=got;
+    h+='<tr><td>'+p.title+'</td><td>'+paperStarsHTML(p.id)+'</td><td>'+(got>=3?'已完成':got>0?'最佳 '+got+' 星':'未挑戰')+'</td></tr>';
   });
   document.getElementById('starTable').innerHTML=h;
-  var reward=total>=9?'🏆 全部完成！你是常識小天才！':total>=6?'🌟 很棒！快要全部完成了！':total>=3?'👍 不錯的成績！繼續加油！':'💪 多練習，你會越來越好的！';
-  document.getElementById('rewardBox').innerHTML='星星總數：'+total+' / 9<br>'+reward;
+  var mx=maxStars();
+  var reward=total>=mx?'🏆 全部完成！你是常識小天才！':total>=11?'🌟 很棒！快要全部完成了！':total>=6?'👍 不錯的成績！繼續加油！':'💪 多練習，你會越來越好的！';
+  document.getElementById('rewardBox').innerHTML='星星總數：'+total+' / '+mx+'<br>'+reward;
+}
+
+// ===== EXAM MODE (tap-only) =====
+var E=null;
+function sectionMarks(s){
+  if(s.type==='match'){var t=0;s.groups.forEach(function(g){t+=g.left.length*(g.per||s.per)});return t}
+  if(s.type==='classify'){var t2=0;s.groups.forEach(function(g){t2+=g.items.length*(g.per||s.per)});return t2}
+  if(s.type==='venn'){return s.statements.length*s.per}
+  return (s.items?s.items.length*s.per:0);
+}
+function enterPaper(k){
+  E={key:k,paper:PAPERS[k],sec:0,item:0,earned:0,secEarned:{},wrong:[],board:null,mcDone:false,saved:false,retry:null,retryIdx:0,retryDone:false};
+  document.getElementById('tbTitle').textContent=PAPERS[k].title;
+  showScreen('exam');renderPaperIntro();
+}
+function renderPaperIntro(){
+  var p=E.paper,h='';
+  h+='<div class="round-banner">'+p.title+'</div>';
+  h+='<div class="card">';
+  h+='<h2 style="margin-bottom:8px">'+p.sub+'</h2>';
+  h+='<div class="hintline">'+p.note+'</div>';
+  h+='<table class="sec-table">';
+  p.sections.forEach(function(s){h+='<tr><td>('+s.label+') '+s.title+'</td><td>'+sectionMarks(s)+'%</td></tr>';});
+  h+='<tr><td><b>總分</b></td><td><b>'+p.total+'%</b></td></tr></table>';
+  h+='<div class="hint">玩法：全部點選作答。供詞填充先點詞語，再點橫線；點已填的橫線可取回詞語。每節完成後按「下一節」。</div>';
+  h+='<div class="exam-actions"><button class="btn btn-primary" onclick="startPaper()">開始作答</button><button class="btn btn-ghost" onclick="goHome()">返回主頁</button></div>';
+  h+='</div>';
+  document.getElementById('screen-exam').innerHTML=h;
+}
+function startPaper(){
+  E.sec=0;E.item=0;E.earned=0;E.secEarned={};E.wrong=[];E.board=null;E.mcDone=false;
+  renderExam();
+}
+function curSec(){return E.paper.sections[E.sec]}
+function examHeader(){
+  var s=curSec();
+  return '<div class="exam-progress"><span>第 '+(E.sec+1)+' / '+E.paper.sections.length+' 節 · ('+s.label+') '+s.title+'</span><span class="ep-marks">目前得分：'+E.earned+' / '+E.paper.total+'</span></div><div class="round-banner">('+s.label+') '+s.title+' · '+sectionMarks(s)+'%</div>';
+}
+function renderExam(){
+  var s=curSec();
+  if(s.type==='mc')renderExamMC();
+  else if(s.type==='wordbank')renderWordbank();
+  else if(s.type==='match')renderMatch();
+  else if(s.type==='classify')renderClassify();
+  else if(s.type==='venn')renderVenn();
+}
+function renderExamMC(){
+  var s=curSec(),q=s.items[E.item];
+  var h=examHeader()+'<div class="card">';
+  h+='<div class="qhead"><span class="qcount">第 '+(E.item+1)+' / '+s.items.length+' 題</span><span class="tag">'+s.per+'%</span></div>';
+  if(q.pre)h+='<div class="hintline">'+esc(q.pre)+'</div>';
+  h+='<div class="qtext">'+esc(q.q)+'</div>';
+  var letters='ABCD';
+  q.opts.forEach(function(o,i){h+='<button class="opt" onclick="examAnsMC(this,'+i+')"><span class="ltag">'+letters.charAt(i)+'</span><span>'+esc(o)+'</span></button>';});
+  h+='<div class="fb" id="examFb"></div>';
+  h+='<div class="next-row" id="examNextRow" style="display:none"><button class="btn btn-primary" onclick="examNextMC()">'+(E.item+1>=s.items.length?'完成本節 →':'下一題 →')+'</button></div>';
+  h+='</div>';
+  document.getElementById('screen-exam').innerHTML=h;
+  E.mcDone=false;
+}
+function examAnsMC(el,idx){
+  if(E.mcDone)return;
+  E.mcDone=true;
+  var s=curSec(),q=s.items[E.item];
+  var opts=document.querySelectorAll('#screen-exam .opt');
+  opts.forEach(function(o){o.disabled=true});
+  var ok=idx===q.ans;
+  if(ok){el.classList.add('correct');E.earned+=s.per;E.secEarned[E.sec]=(E.secEarned[E.sec]||0)+s.per;sndCorrect();}
+  else{el.classList.add('wrong');if(opts[q.ans])opts[q.ans].classList.add('correct');sndWrong();
+    E.wrong.push({type:'mc',q:q.q,opts:q.opts.slice(),ans:q.ans,explain:q.explain||''});}
+  var fb=document.getElementById('examFb');
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<div class="fb-title">'+(ok?'✓ 答對了！':'✗ 答錯了')+'</div>'+(!ok?'正確答案：'+'ABCD'.charAt(q.ans)+'. '+esc(q.opts[q.ans])+'<br>':'')+(q.explain?esc(q.explain):'');
+  document.getElementById('examNextRow').style.display='';
+}
+function examNextMC(){
+  var s=curSec();
+  if(E.item+1<s.items.length){E.item++;renderExamMC();}
+  else examNextSection();
+}
+function examNextSection(){
+  if(E.sec+1>=E.paper.sections.length){showExamResult();return}
+  E.sec++;E.item=0;E.mcDone=false;E.board=null;renderExam();
+}
+// --- word bank ---
+function renderWordbank(){
+  if(!E.board)E.board={map:{},pick:null,checked:false,msg:''};
+  var s=curSec(),b=E.board,used={};
+  Object.keys(b.map).forEach(function(k){used[b.map[k]]=1});
+  var h=examHeader()+'<div class="card">';
+  h+='<div class="hint">點選一個詞語，再點選句子中的橫線；點已填的橫線可取回詞語。每個詞語只可用一次。</div>';
+  h+='<div class="bank">'+s.bank.map(function(w,bi){
+    var cls='wb-chip'+(used[bi]?' used':'')+(b.pick===bi?' sel':'');
+    return '<button class="'+cls+'" '+(b.checked?'disabled':'')+' onclick="wbPick('+bi+')">'+esc(w)+'</button>';
+  }).join('')+'</div>';
+  s.items.forEach(function(it,i){
+    h+='<div class="wb-item"><span class="wb-num">'+(i+1)+'.</span><span>'+wbQuestionHTML(it.q,i);
+    if(b.checked&&b.map[i]!==undefined&&s.bank[b.map[i]]!==it.ans)h+='<span class="wb-ans">正確答案：'+esc(it.ans)+'</span>';
+    h+='</span></div>';
+  });
+  if(b.msg)h+='<div class="hintline">'+esc(b.msg)+'</div>';
+  if(b.checked)h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examNextSection()">'+(E.sec+1>=E.paper.sections.length?'查看成績 →':'下一節 →')+'</button></div>';
+  else h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examSubmitWordbank()">提交本節</button><button class="btn btn-ghost" onclick="wbClear()">清除全部</button></div>';
+  h+='</div>';
+  document.getElementById('screen-exam').innerHTML=h;
+}
+function wbQuestionHTML(q,i){
+  var s=curSec(),b=E.board,val=b.map[i];
+  var word=val!==undefined?s.bank[val]:'點此';
+  var cls='wb-blank'+(val!==undefined?' filled':'');
+  if(b.checked&&val!==undefined)cls+=(s.bank[val]===s.items[i].ans?' ok':' no');
+  var parts=esc(q).split('____');
+  return parts[0]+'<span class="'+cls+'" onclick="wbBlank('+i+')">'+esc(word)+'</span>'+(parts[1]||'');
+}
+function wbPick(bi){
+  var b=E.board;if(b.checked)return;
+  var used=false;Object.keys(b.map).forEach(function(k){if(b.map[k]===bi)used=true});
+  if(used)return;
+  b.pick=(b.pick===bi?null:bi);b.msg='';renderWordbank();
+}
+function wbBlank(i){
+  var b=E.board;if(b.checked)return;
+  if(b.map[i]!==undefined){delete b.map[i];b.pick=null;}
+  else if(b.pick!==null){
+    Object.keys(b.map).forEach(function(k){if(b.map[k]===b.pick)delete b.map[k]});
+    b.map[i]=b.pick;b.pick=null;
+  }
+  b.msg='';renderWordbank();
+}
+function wbClear(){
+  var b=E.board;if(b.checked)return;
+  b.map={};b.pick=null;b.msg='';renderWordbank();
+}
+function examSubmitWordbank(){
+  var s=curSec(),b=E.board;
+  if(Object.keys(b.map).length<s.items.length){b.msg='還有橫線未填，請先填滿全部 '+s.items.length+' 條。';renderWordbank();return}
+  var correct=0;
+  s.items.forEach(function(it,i){
+    var v=b.map[i],got=v!==undefined?s.bank[v]:'';
+    if(got===it.ans)correct++;
+    else E.wrong.push({type:'wb',q:it.q,correct:it.ans,bank:s.bank.slice()});
+  });
+  var mk=correct*s.per;
+  E.earned+=mk;E.secEarned[E.sec]=(E.secEarned[E.sec]||0)+mk;
+  b.checked=true;b.msg='本節得分：'+mk+' / '+sectionMarks(s)+'%';
+  if(correct===s.items.length)sndWin();else sndWrong();
+  renderWordbank();
+}
+// --- matching ---
+function renderMatch(){
+  if(!E.board)E.board={map:{},sel:null,checked:false,msg:''};
+  var s=curSec(),b=E.board,letters='ABCDE';
+  var h=examHeader()+'<div class="card"><div class="hint">點選左邊的項目，再點選右邊的答案。點已配對的左項可重新選擇。</div>';
+  s.groups.forEach(function(grp,gi){
+    h+='<div class="mgroup"><h4>'+esc(grp.title)+'</h4><div class="mgrid">';
+    h+='<div><div class="mcol-title">項目</div>';
+    grp.left.forEach(function(l,li){
+      var key=gi+'_'+li,r=b.map[key],cls='mcell';
+      if(b.sel===key)cls+=' sel';
+      if(b.checked&&r!==undefined)cls+=(r===grp.answers[li]?' ok':' no');
+      h+='<button class="'+cls+'" '+(b.checked?'disabled':'')+' onclick="matchPick('+gi+','+li+')">'+esc(l)+'<span class="pair">'+(r!==undefined?'('+letters.charAt(r)+')':'')+'</span></button>';
+      if(b.checked&&r!==grp.answers[li])h+='<span class="wb-ans">正確：'+letters.charAt(grp.answers[li])+'</span>';
+    });
+    h+='</div><div><div class="mcol-title">選項</div>';
+    grp.right.forEach(function(r,ri){
+      h+='<button class="mcell" '+(b.checked?'disabled':'')+' onclick="matchRight('+gi+','+ri+')"><span class="pair" style="float:left;margin-right:8px">'+letters.charAt(ri)+'</span>'+esc(r)+'</button>';
+    });
+    h+='</div></div></div>';
+  });
+  if(b.msg)h+='<div class="hintline">'+esc(b.msg)+'</div>';
+  if(b.checked)h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examNextSection()">'+(E.sec+1>=E.paper.sections.length?'查看成績 →':'下一節 →')+'</button></div>';
+  else h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examSubmitMatch()">提交本節</button></div>';
+  h+='</div>';
+  document.getElementById('screen-exam').innerHTML=h;
+}
+function matchPick(gi,li){
+  var b=E.board;if(b.checked)return;
+  var key=gi+'_'+li;
+  if(b.map[key]!==undefined)delete b.map[key];
+  b.sel=(b.sel===key?null:key);b.msg='';renderMatch();
+}
+function matchRight(gi,ri){
+  var b=E.board;if(b.checked||!b.sel)return;
+  var parts=b.sel.split('_');
+  if(parseInt(parts[0],10)!==gi){b.msg='請先點選同一組左邊的項目。';renderMatch();return}
+  b.map[b.sel]=ri;b.sel=null;b.msg='';renderMatch();
+}
+function examSubmitMatch(){
+  var s=curSec(),b=E.board,mk=0;
+  s.groups.forEach(function(grp,gi){
+    var per=grp.per||s.per;
+    grp.left.forEach(function(l,li){
+      var key=gi+'_'+li,r=b.map[key];
+      if(r===grp.answers[li])mk+=per;
+      else E.wrong.push({type:'match',left:l,right:grp.right.slice(),ans:grp.answers[li]});
+    });
+  });
+  E.earned+=mk;E.secEarned[E.sec]=(E.secEarned[E.sec]||0)+mk;
+  b.checked=true;b.msg='本節得分：'+mk+' / '+sectionMarks(s)+'%';
+  sndWin();renderMatch();
+}
+// --- classify / venn-style board ---
+function renderClassify(){
+  if(!E.board)E.board={map:{},sel:null,checked:false,msg:''};
+  var s=curSec(),b=E.board;
+  var h=examHeader()+'<div class="card"><div class="hint">點選一個項目，再點選所屬類別；點已放入類別的項目可重新選擇。</div>';
+  s.groups.forEach(function(grp,gi){
+    h+='<div class="mgroup"><h4>'+esc(grp.title)+'</h4>';
+    var pool=[];
+    grp.items.forEach(function(it,ii){if(b.map[gi+'_'+ii]===undefined)pool.push(it);});
+    h+='<div class="pool">';
+    grp.items.forEach(function(it,ii){
+      if(b.map[gi+'_'+ii]!==undefined)return;
+      var cls='citem'+(b.sel===gi+'_'+ii?' sel':'');
+      h+='<button class="'+cls+'" '+(b.checked?'disabled':'')+' onclick="clsPick('+gi+','+ii+')">'+it.e+' '+esc(it.t)+'</button>';
+    });
+    h+='</div>';
+    h+='<div class="catwrap">';
+    grp.cats.forEach(function(cat,ci){
+      h+='<div class="catbox" onclick="clsDrop('+gi+','+ci+')"><h4>'+esc(cat)+'</h4><div class="cat-items">';
+      grp.items.forEach(function(it,ii){
+        if(b.map[gi+'_'+ii]!==ci)return;
+        var cls='citem';
+        if(b.checked)cls+=(it.ans===ci?' ok':' no');
+        h+='<button class="'+cls+'" '+(b.checked?'disabled':'')+' onclick="event.stopPropagation();clsPick('+gi+','+ii+')">'+it.e+' '+esc(it.t)+'</button>';
+      });
+      h+='</div></div>';
+    });
+    h+='</div></div>';
+  });
+  if(b.msg)h+='<div class="hintline">'+esc(b.msg)+'</div>';
+  if(b.checked)h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examNextSection()">'+(E.sec+1>=E.paper.sections.length?'查看成績 →':'下一節 →')+'</button></div>';
+  else h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examSubmitClassify()">提交本節</button></div>';
+  h+='</div>';
+  document.getElementById('screen-exam').innerHTML=h;
+}
+function clsPick(gi,ii){
+  var b=E.board;if(b.checked)return;
+  var key=gi+'_'+ii;
+  if(b.map[key]!==undefined)delete b.map[key];
+  b.sel=(b.sel===key?null:key);b.msg='';renderClassify();
+}
+function clsDrop(gi,ci){
+  var b=E.board;if(b.checked||!b.sel)return;
+  var parts=b.sel.split('_');
+  if(parseInt(parts[0],10)!==gi){b.msg='請先點選同一組的項目。';renderClassify();return}
+  b.map[b.sel]=ci;b.sel=null;b.msg='';renderClassify();
+}
+function examSubmitClassify(){
+  var s=curSec(),b=E.board,mk=0;
+  s.groups.forEach(function(grp,gi){
+    var per=grp.per||s.per;
+    grp.items.forEach(function(it,ii){
+      var ci=b.map[gi+'_'+ii];
+      if(ci===it.ans)mk+=per;
+      else E.wrong.push({type:'cls',item:it.t,cats:grp.cats.slice(),ans:it.ans});
+    });
+  });
+  E.earned+=mk;E.secEarned[E.sec]=(E.secEarned[E.sec]||0)+mk;
+  b.checked=true;b.msg='本節得分：'+mk+' / '+sectionMarks(s)+'%';
+  sndWin();renderClassify();
+}
+// --- venn sorting ---
+function vennLabels(){var s=curSec();return [s.leftTitle,'兩者相同',s.rightTitle]}
+function renderVenn(){
+  if(!E.board)E.board={map:{},sel:null,checked:false,msg:''};
+  var s=curSec(),b=E.board,labels=vennLabels(),zones=['left','both','right'];
+  var h=examHeader()+'<div class="card"><div class="hint">'+esc(s.intro||'')+'<br>先點選一句描述，再點選下方所屬區域；點已放入區域的描述可重新選擇。</div>';
+  var pool=[];
+  s.statements.forEach(function(st,si){if(b.map[si]===undefined)pool.push(si)});
+  if(pool.length){
+    h+='<div class="hint">未分類（先點選一句）：</div><div class="pool">';
+    pool.forEach(function(si){h+='<button class="vchip '+(b.sel===si?'sel':'')+'" '+(b.checked?'disabled':'')+' onclick="vennPick('+si+')">'+esc(s.statements[si])+'</button>';});
+    h+='</div>';
+  }
+  h+='<div class="vennzones">';
+  zones.forEach(function(z,zi){
+    h+='<div class="vzone" onclick="vennDrop(\''+z+'\')"><h4>'+esc(labels[zi])+'</h4>';
+    s.statements.forEach(function(st,si){
+      if(b.map[si]!==z)return;
+      var cls='vchip';
+      if(b.checked)cls+=(s.answers[si]===z?' ok':' no');
+      h+='<button class="'+cls+'" '+(b.checked?'disabled':'')+' onclick="event.stopPropagation();vennPick('+si+')">'+esc(st)+'</button>';
+    });
+    h+='</div>';
+  });
+  h+='</div>';
+  if(b.checked){
+    h+='<div class="hintline">正確答案：';
+    s.statements.forEach(function(st,si){var li={left:0,both:1,right:2}[s.answers[si]];h+='<br>'+esc(st)+' → '+esc(labels[li]);});
+    h+='</div>';
+  }
+  if(b.msg)h+='<div class="hintline">'+esc(b.msg)+'</div>';
+  if(b.checked)h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examNextSection()">'+(E.sec+1>=E.paper.sections.length?'查看成績 →':'下一節 →')+'</button></div>';
+  else h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examSubmitVenn()">提交本節</button></div>';
+  h+='</div>';
+  document.getElementById('screen-exam').innerHTML=h;
+}
+function vennPick(si){
+  var b=E.board;if(b.checked)return;
+  if(b.map[si]!==undefined)delete b.map[si];
+  b.sel=(b.sel===si?null:si);b.msg='';renderVenn();
+}
+function vennDrop(z){
+  var b=E.board;if(b.checked||b.sel===null)return;
+  b.map[b.sel]=z;b.sel=null;b.msg='';renderVenn();
+}
+function examSubmitVenn(){
+  var s=curSec(),b=E.board,labels=vennLabels(),mk=0;
+  s.statements.forEach(function(st,si){
+    if(b.map[si]===s.answers[si])mk+=s.per;
+    else E.wrong.push({type:'venn',statement:st,labels:labels.slice(),ans:{left:0,both:1,right:2}[s.answers[si]]});
+  });
+  E.earned+=mk;E.secEarned[E.sec]=(E.secEarned[E.sec]||0)+mk;
+  b.checked=true;b.msg='本節得分：'+mk+' / '+sectionMarks(s)+'%';
+  sndWin();renderVenn();
+}
+// --- exam result ---
+function wrongHTML(w){
+  var h='<div class="wrong-item">';
+  if(w.type==='mc')h+='<b>'+esc(w.q)+'</b><br>正確答案：'+'ABCD'.charAt(w.ans)+'. '+esc(w.opts[w.ans])+(w.explain?'<br>'+esc(w.explain):'');
+  else if(w.type==='wb')h+='<b>'+esc(w.q)+'</b><br>正確答案：'+esc(w.correct);
+  else if(w.type==='match')h+='<b>'+esc(w.left)+' 對應？</b><br>正確答案：'+esc(w.right[w.ans]);
+  else if(w.type==='cls')h+='<b>'+esc(w.item)+' 屬於哪一類？</b><br>正確答案：'+esc(w.cats[w.ans]);
+  else if(w.type==='venn')h+='<b>'+esc(w.statement)+'</b><br>正確答案：'+esc(w.labels[w.ans]);
+  h+='</div>';return h;
+}
+function showExamResult(){
+  var p=E.paper,tot=p.total,earned=E.earned,pct=Math.round(earned/tot*100);
+  var stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  if(!E.saved){var prev=S.stars[p.id]||0;if(stars>prev)S.stars[p.id]=stars;saveProgress();E.saved=true;sndWin();confetti();}
+  var starH='';for(var i=0;i<3;i++)starH+='<span class="'+(i<stars?'got':'no')+'">★</span>';
+  var msg=stars===3?'太棒了！幾乎全對！🎉':stars===2?'做得很好！繼續努力！👏':stars===1?'不錯！再試一次可以更好！💪':'別灰心，多練習就會進步！💪';
+  var h='<h2>'+p.title+' — 完成！</h2>';
+  h+='<div class="bigscore">'+earned+' / '+tot+'</div>';
+  h+='<div class="rsub">得分率：'+pct+'%</div>';
+  h+='<div class="rstars">'+starH+'</div><div class="rmsg">'+msg+'</div>';
+  h+='<table class="sec-table">';
+  p.sections.forEach(function(s,i){h+='<tr><td>('+s.label+') '+s.title+'</td><td>'+(E.secEarned[i]||0)+' / '+sectionMarks(s)+'</td></tr>';});
+  h+='</table>';
+  if(E.wrong.length){
+    h+='<div style="text-align:left;margin-top:14px"><h3 style="margin-bottom:8px">錯題回顧</h3>';
+    E.wrong.forEach(function(w){h+=wrongHTML(w);});
+    h+='</div>';
+  }else{h+='<div class="reward">全部答對，太厲害了！</div>';}
+  h+='<div class="rbtns"><button class="btn btn-primary" onclick="goHome()">返回主頁</button>';
+  h+='<button class="btn btn-ghost" onclick="enterPaper(\''+E.key+'\')">再挑戰一次</button>';
+  if(E.wrong.length)h+='<button class="btn btn-gold" onclick="retryWrong()">練錯題 ('+E.wrong.length+')</button>';
+  h+='</div>';
+  document.getElementById('examResultBox').innerHTML=h;
+  showScreen('exam-result');
+}
+// --- retry wrong questions ---
+function buildOptions(correct,pool){
+  var opts=[correct],rest=shuffle(pool.filter(function(x){return x!==correct}));
+  for(var i=0;i<rest.length&&opts.length<4;i++)opts.push(rest[i]);
+  shuffle(opts);
+  return {opts:opts,ans:opts.indexOf(correct)};
+}
+function retryWrong(){
+  var qs=[];
+  E.wrong.forEach(function(w){
+    if(w.type==='mc'){qs.push({q:w.q,opts:w.opts.slice(),ans:w.ans,explain:w.explain});}
+    else if(w.type==='wb'){var o1=buildOptions(w.correct,w.bank);qs.push({q:w.q,opts:o1.opts,ans:o1.ans,explain:'正確答案：'+w.correct});}
+    else if(w.type==='match'){var o2=buildOptions(w.right[w.ans],w.right);qs.push({q:w.left+' 對應哪一項？',opts:o2.opts,ans:o2.ans,explain:'正確答案：'+w.right[w.ans]});}
+    else if(w.type==='cls'){var o3=buildOptions(w.cats[w.ans],w.cats);qs.push({q:w.item+' 屬於哪一類？',opts:o3.opts,ans:o3.ans,explain:'正確答案：'+w.cats[w.ans]});}
+    else if(w.type==='venn'){var o4=buildOptions(w.labels[w.ans],w.labels);qs.push({q:w.statement+' 屬於哪個區域？',opts:o4.opts,ans:o4.ans,explain:'正確答案：'+w.labels[w.ans]});}
+  });
+  E.retry=qs;E.retryIdx=0;E.retryAnsDone=false;
+  showScreen('exam');renderRetry();
+}
+function renderRetry(){
+  if(E.retryIdx>=E.retry.length){renderRetryDone();return}
+  var q=E.retry[E.retryIdx];
+  var h='<div class="exam-progress"><span>錯題再練 '+(E.retryIdx+1)+' / '+E.retry.length+'</span><span class="ep-marks">點選答案</span></div>';
+  h+='<div class="card"><div class="qtext">'+esc(q.q)+'</div>';
+  var letters='ABCD';
+  q.opts.forEach(function(o,i){h+='<button class="opt" onclick="retryAns(this,'+i+')"><span class="ltag">'+letters.charAt(i)+'</span><span>'+esc(o)+'</span></button>';});
+  h+='<div class="fb" id="retryFb"></div><div class="next-row" id="retryNextRow" style="display:none"><button class="btn btn-primary" onclick="retryNext()">'+(E.retryIdx+1>=E.retry.length?'完成 →':'下一題 →')+'</button></div></div>';
+  document.getElementById('screen-exam').innerHTML=h;
+  E.retryAnsDone=false;
+}
+function retryAns(el,idx){
+  if(E.retryAnsDone)return;
+  E.retryAnsDone=true;
+  var q=E.retry[E.retryIdx],opts=document.querySelectorAll('#screen-exam .opt');
+  opts.forEach(function(o){o.disabled=true});
+  var ok=idx===q.ans;
+  if(ok){el.classList.add('correct');sndCorrect();}else{el.classList.add('wrong');if(opts[q.ans])opts[q.ans].classList.add('correct');sndWrong();}
+  var fb=document.getElementById('retryFb');
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<div class="fb-title">'+(ok?'✓ 答對了！':'✗ 再記一次')+'</div>'+(ok?'':('正確答案：'+'ABCD'.charAt(q.ans)+'. '+esc(q.opts[q.ans])+'<br>'))+(q.explain?esc(q.explain):'');
+  document.getElementById('retryNextRow').style.display='';
+}
+function retryNext(){E.retryIdx++;renderRetry();}
+function renderRetryDone(){
+  var h='<div class="round-banner">錯題再練完成！</div><div class="card result-hero"><h2>💪 温故知新，做得很好！</h2><p class="rsub">你已經把錯題再練一次，記得看清楚正確答案。</p><div class="rbtns"><button class="btn btn-primary" onclick="showScreen(\'exam-result\')">返回成績表</button><button class="btn btn-ghost" onclick="goHome()">返回主頁</button></div></div>';
+  document.getElementById('screen-exam').innerHTML=h;
 }
 
 // UTILS
