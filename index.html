@@ -180,6 +180,20 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 .exam-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .wrong-item{background:#fff7f9;border:2px solid #ffd1de;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:.95rem;line-height:1.7}
 .wrong-item b{color:#a0244a}
+.old-details{margin-top:22px;background:#fff;border-radius:18px;padding:14px;border:2px solid #e2d9ff;box-shadow:0 6px 18px rgba(90,90,160,.08)}
+.old-details summary{cursor:pointer;font-weight:900;color:#6c5ce7;font-size:1.02rem;line-height:1.6}
+.old-details .sec-title{margin-top:16px}
+.paper-card.pc{border-color:#dcc9ff}
+.paper-card.pc .p-tag{background:#9b5de5}
+.paper-card.pd{border-color:#ffd1de}
+.paper-card.pd .p-tag{background:#ff8fab}
+.order-seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;background:#f8f5ff;border:2px dashed #dcc9ff;border-radius:14px;padding:10px;margin:10px 0}
+.ord-chip{background:#fff;border:3px solid #ddd6ff;border-radius:12px;padding:8px 12px;font-family:inherit;font-size:.98rem;font-weight:800;color:#33365e;cursor:pointer;line-height:1.5}
+.ord-chip.sel{border-color:#ff8c42;background:#fff3d6}
+.ord-chip.ok{border-color:#06d6a0;background:#e9fbf7}
+.ord-chip.no{border-color:#ef476f;background:#ffe9ef}
+.ord-num{display:inline-block;background:#6c5ce7;color:#fff;border-radius:999px;padding:0 8px;margin-right:6px;font-size:.8rem}
+.ord-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 @media(max-width:620px){.vennzones{grid-template-columns:1fr}.mgrid,.catwrap{gap:8px}.mcell,.citem{font-size:.92rem;padding:8px}.vchip{font-size:.92rem}.hero h1{font-size:1.45rem}.qtext{font-size:1.15rem}}
 </style>
 </head>
@@ -205,7 +219,7 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
 <div id="screen-home" class="screen">
   <div class="hero">
     <h1>小三常識科學習遊戲</h1>
-    <p>親子溫習 &#9733; 六個單元 + 模擬小測 + 兩份段考模擬卷<br>全部答案點選作答，毋須打字；涵蓋健康、社區、環境、科學、香港文化、安全與公民。</p>
+    <p>親子溫習 &#9733; 第二段考六個新單元 + 模擬卷 C/D<br>全部答案點選作答，毋須打字；第一段考內容收在下方「重溫」。</p>
   </div>
   <div class="card">
     <div class="modes">
@@ -222,10 +236,18 @@ body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,san
       <button class="small-btn" onclick="resetAll()">重設全部進度</button>
     </div>
   </div>
-  <div class="unit-grid" id="unitGrid"></div>
-  <h2 class="sec-title">段考模擬卷 <span class="tag t3">點選作答</span></h2>
-  <div class="paper-grid" id="paperGrid"></div>
-  <div class="footer-note">玩法：先看「溫習小錦囊」，再答題。答錯時會顯示解說，溫故知新！<br>每完成一單元獲 1 顆星；模擬小測、段考模擬卷按分數換星。<br>所有答案只需點選，小朋友不用輸入中文。</div>
+  <h2 class="sec-title">第二段考準備 <span class="tag t3">新單元</span></h2>
+  <div class="unit-grid" id="newUnitGrid"></div>
+  <h2 class="sec-title">第二段考模擬卷 <span class="tag t3">點選作答</span></h2>
+  <div class="paper-grid" id="newPaperGrid"></div>
+  <details class="old-details" id="oldSection">
+    <summary>第一段考重溫（第一至六單元、模擬小測、試卷 A/B）</summary>
+    <h2 class="sec-title">第一段考單元 <span class="tag">舊單元</span></h2>
+    <div class="unit-grid" id="unitGrid"></div>
+    <h2 class="sec-title">第一段考模擬卷 <span class="tag t3">點選作答</span></h2>
+    <div class="paper-grid" id="paperGrid"></div>
+  </details>
+  <div class="footer-note">玩法：先看「溫習小錦囊」，再答題。答錯時會顯示解說，溫故知新！<br>每完成一單元獲 1 顆星；模擬小測、模擬卷按分數換星。<br>所有答案只需點選，小朋友不用輸入中文。</div>
 </div>
 
 <div id="screen-review" class="screen">
@@ -477,7 +499,136 @@ questions:[
 {type:'tf',q:'我們遊覽公園時要注意安全。',ans:true,explain:'遊覽公園要注意安全。'},
 {type:'mc',q:'以下哪些是正確的服藥方法？',opts:['用牛奶送服','依指示分量服藥','中西藥混合服用','用果汁送服'],ans:1,explain:'應依指示的分量服藥，用開水送服。'}
 ]},
-quiz:{id:'quiz',num:'模擬小測',title:'常識小測驗',tag:'綜合六個單元',cls:'ucm',questions:[]}
+u7:{
+id:'u7',num:'第七單元',title:'天氣與季節',tag:'四季、天氣警告、天氣儀器與潮濕天氣',cls:'uc4',
+review:[
+{t:'香港的四季',d:'春季潮濕多霧；夏季炎熱多雨，常有颱風；秋季涼爽乾燥；冬季寒冷乾燥。'},
+{t:'天氣警告',d:'紅色暴雨警告表示香港廣泛地區受大雨影響。八號或以上熱帶氣旋警告信號發出時，教育局負責宣布幼稚園和小學停課。'},
+{t:'天氣儀器',d:'雨量器量度雨量；風杯風速表量度風速；溫度計/百葉箱量度氣溫；濕度計量度相對濕度。香港天文台負責天氣預報。'},
+{t:'潮濕天氣',d:'春季相對濕度可高達百分之九十以上，地板不易乾。可用乾衣機、抽濕機、風扇或開窗通風弄乾衣服。'},
+{t:'惡劣天氣安全',d:'留意天氣預報，預知惡劣天氣，做好安全措施：留在安全地方、遠離海邊、加固門窗、避免外出。'}
+],
+questions:[
+{type:'mc',q:'香港哪個季節的天氣寒冷和乾燥？',opts:['春季','夏季','秋季','冬季'],ans:3,explain:'香港冬季寒冷乾燥。'},
+{type:'mc',q:'紅色暴雨警告信號表示甚麼？',opts:['天氣寒冷','香港廣泛地區受到大雨影響','有熱帶氣旋接近','天氣非常乾燥'],ans:1,explain:'紅色暴雨警告表示香港廣泛地區受大雨影響。'},
+{type:'mc',q:'八號或以上熱帶氣旋警告發出時，哪個部門負責宣布停課？',opts:['天文台','消防處','教育局','運輸署'],ans:2,explain:'教育局負責宣布幼稚園和小學停課。'},
+{type:'mc',q:'哪種儀器用來量度雨量？',opts:['雨量器','風杯風速表','溫度計','濕度計'],ans:0,explain:'雨量器用來量度雨量。'},
+{type:'mc',q:'哪種儀器用來量度風速？',opts:['雨量器','百葉箱','氣溫計','風杯風速表'],ans:3,explain:'風杯風速表用來量度風速。'},
+{type:'mc',q:'香港哪個季節經常出現颱風？',opts:['春季','夏季','秋季','冬季'],ans:1,explain:'香港夏季經常出現颱風。'},
+{type:'mc',q:'香港春季的天氣通常是怎樣的？',opts:['寒冷乾燥','炎熱多雨','潮濕多霧','涼爽乾燥'],ans:2,explain:'春季潮濕多霧。'},
+{type:'mc',q:'地板過了半小時還未乾透，最可能是甚麼原因？',opts:['氣溫太低','氣溫太高','天氣太潮濕','地板太乾淨'],ans:2,explain:'春季天氣潮濕，地板不易乾。'},
+{type:'mc',q:'以下哪個方法可以弄乾衣服來適應潮濕天氣？',opts:['使用乾衣機','把衣服放在浴室','關閉所有窗戶','把衣服藏在櫃內'],ans:0,explain:'乾衣機或抽濕機可弄乾衣服。'},
+{type:'tf',q:'香港冬季炎熱多雨。',ans:false,explain:'香港冬季寒冷乾燥。'},
+{type:'tf',q:'八號風球發出時，應該到海邊觀浪。',ans:false,explain:'惡劣天氣應留在安全地方，遠離海邊。'},
+{type:'tf',q:'紅色暴雨警告表示香港有大雨。',ans:true,explain:'紅色暴雨警告表示廣泛地區受大雨影響。'}
+]},
+u8:{
+id:'u8',num:'第八單元',title:'環保與廢物',tag:'環保四用、回收、堆填與節約能源',cls:'uc2',
+review:[
+{t:'環保四用',d:'減少使用、替代使用、循環再用、廢物利用。例如：不使用飲管、以手帕代替紙巾、舊報紙造再造紙、廢棄膠樽製成錢箱。'},
+{t:'廢物處理',d:'香港目前主要以堆填方式處理廢物；現時有3個堆填區。堆填區會帶來臭味、噪音、蚊蟲和塵埃，影響附近居民。'},
+{t:'回收與即棄產品',d:'膠樽要清洗乾淨才放進回收箱。鋁罐和玻璃樽是固體廢物。膠袋、發泡膠、紙巾、即棄餐具等即棄產品應減少使用。'},
+{t:'能源與環境',d:'煤、石油、天然氣等化石燃料發電會造成空氣污染，也會耗盡資源。多乘公共交通、節約用電。'},
+{t:'綠化與噪音',d:'植物可阻隔灰塵、吸收二氧化碳，令空氣清新；栽種植物可美化環境。政府應立法管制噪音。'}
+],
+questions:[
+{type:'mc',q:'香港目前主要以甚麼方式處理廢物？',opts:['回收','堆填','焚化','丟進大海'],ans:1,explain:'香港目前主要以堆填方式處理廢物。'},
+{type:'mc',q:'以下哪項不是「環保四用」的原則？',opts:['替代使用','不停使用','廢物利用','循環再用'],ans:1,explain:'環保四用包括減少使用、替代使用、循環再用、廢物利用。'},
+{type:'mc',q:'以下哪項是循環再用？',opts:['把舊報紙處理後造成再造紙張','用廢棄膠樽製成錢箱','不使用飲管喝可樂','以手帕代替紙巾'],ans:0,explain:'把舊報紙處理後造成再造紙張是循環再用。'},
+{type:'mc',q:'以下哪項是替代使用？',opts:['把舊報紙造成再造紙','以手帕代替紙巾','不使用飲管','用膠樽製成錢箱'],ans:1,explain:'以手帕代替紙巾是替代使用。'},
+{type:'mc',q:'以下哪項是廢物利用？',opts:['用廢棄膠樽製成錢箱','不使用飲管','自備購物袋','關掉電燈'],ans:0,explain:'用廢棄膠樽製成錢箱是廢物利用。'},
+{type:'mc',q:'把膠樽放進回收箱前，應先怎樣做？',opts:['撕碎','加熱','清洗乾淨','塗上顏色'],ans:2,explain:'膠樽要清洗乾淨才回收。'},
+{type:'mc',q:'以下哪組全部都是即棄產品？',opts:['毛巾、雨傘','不鏽鋼水壺、飯盒','玻璃杯、餐具','膠樽、紙巾'],ans:3,explain:'膠樽和紙巾都是即棄產品。'},
+{type:'mc',q:'以堆填方式處理廢物會對附近居民帶來甚麼影響？',opts:['空氣更清新','臭味、噪音和蚊蟲','令樓價上升','增加休憩空間'],ans:1,explain:'堆填區會帶來臭味、噪音、蚊蟲和塵埃。'},
+{type:'mc',q:'以下哪項可以節約能源？',opts:['離家後不關燈','開着雪櫃門','冷氣機溫度調至攝氏25.5度','長時間開電視'],ans:2,explain:'冷氣機調至25.5度可以節約能源。'},
+{type:'mc',q:'以下哪項是美化環境的方法？',opts:['栽種植物','增加垃圾','減少回收箱','把垃圾棄置在後巷'],ans:0,explain:'栽種植物可以美化環境。'},
+{type:'tf',q:'堆填區會帶來臭味和噪音。',ans:true,explain:'堆填區會影響附近居民的生活。'},
+{type:'tf',q:'即棄產品應該多用。',ans:false,explain:'應減少使用即棄產品。'},
+{type:'tf',q:'回收膠樽前要清洗乾淨。',ans:true,explain:'清洗乾淨才符合乾淨回收。'}
+]},
+u9:{
+id:'u9',num:'第九單元',title:'房屋與社區',tag:'房屋類型、公共房屋歷史與政府部門',cls:'uc3',
+review:[
+{t:'房屋類型',d:'公共屋邨由政府興建；私人屋苑由私人地產商興建，樓高可達三十層；村屋多位於新界，樓高最多三層；唐樓由私人興建，約六層，沒有升降機，一般設有信箱。'},
+{t:'公共房屋歷史',d:'1953年石硤尾木屋區發生大火，居民失去家園；政府興建徙置大廈安置災民；後期興建6層以上公共房屋，單位設有獨立廁所。第一代公共房屋美荷樓的居民共用浴室和廁所。'},
+{t:'屋邨特色',d:'北角邨約11層，設有升降機，每戶有獨立廚房和廁所。長宏邨樓高超過30層，屋邨內有多層停車場、商場、球場等設施。'},
+{t:'政府部門',d:'土木工程拓展署維修斜坡；食物環境衞生署負責滅蚊滅鼠；康樂及文化事務署提供園藝設施和美化環境；教育局宣布停課。啟德體育園位於九龍城區。'}
+],
+questions:[
+{type:'mc',q:'以下哪種類型的房屋由政府興建？',opts:['私人屋苑','村屋','獨立屋','公共屋邨'],ans:3,explain:'公共屋邨由政府興建。'},
+{type:'mc',q:'私人屋苑通常由誰興建？',opts:['私人地產商','政府','村代表','教育局'],ans:0,explain:'私人屋苑由私人地產商興建。'},
+{type:'mc',q:'村屋多位於哪裏？',opts:['九龍區','新界區','香港島','離島'],ans:1,explain:'村屋多位於新界區。'},
+{type:'mc',q:'以下哪項是一般唐樓的設施？',opts:['郵箱','泳池','會所','停車場'],ans:0,explain:'一般唐樓設有信箱，沒有升降機。'},
+{type:'mc',q:'第一代公共房屋美荷樓有甚麼特色？',opts:['樓高40層以上','設有室內街市','居民共用浴室和廁所','設有升降機'],ans:2,explain:'美荷樓的居民共用浴室和廁所。'},
+{type:'mc',q:'石硤尾木屋區大火在哪年發生？',opts:['1983年','1953年','1973年','1963年'],ans:1,explain:'石硤尾木屋區大火在1953年發生。'},
+{type:'mc',q:'石硤尾大火後，政府興建甚麼來安置災民？',opts:['徙置大廈','私人屋苑','村屋','唐樓'],ans:0,explain:'政府興建徙置大廈安置災民。'},
+{type:'mc',q:'北角邨有甚麼特色？',opts:['樓高6至7層，沒有獨立廁所','約11層，有升降機，每戶有獨立廚房和廁所','超過30層，有多層停車場','樓高3層，只設有信箱'],ans:1,explain:'北角邨約11層，設有升降機和獨立廚廁。'},
+{type:'mc',q:'長宏邨有甚麼特色？',opts:['樓高3層','樓高6至7層','超過30層，有多層停車場、商場和球場','沒有升降機'],ans:2,explain:'長宏邨樓高超過30層，設施完善。'},
+{type:'mc',q:'哪個政府部門負責維修斜坡？',opts:['土木工程拓展署','食物環境衞生署','康樂及文化事務署','教育局'],ans:0,explain:'土木工程拓展署負責維修斜坡。'},
+{type:'mc',q:'啟德體育園位於香港哪一區？',opts:['九龍城區','元朗區','屯門區','上水區'],ans:0,explain:'啟德體育園位於九龍城區。'},
+{type:'mc',q:'哪個政府部門負責滅蚊和滅鼠？',opts:['教育局','食物環境衞生署','土木工程拓展署','運輸署'],ans:1,explain:'食物環境衞生署負責滅蚊和滅鼠。'}
+]},
+u10:{
+id:'u10',num:'第十單元',title:'能源與熱',tag:'能源來源、熱的傳遞、導熱體與節約能源',cls:'uc5',
+review:[
+{t:'能源來源',d:'常用能源主要來自天然氣、石油和煤等化石燃料；太陽能是可再生能源。香港主要用煤來發電。尼龍和塑膠的主要原料來自石油。'},
+{t:'熱的傳遞',d:'熱會從較熱的部分傳到較冷的部分。熱水會把熱傳到金屬匙柄，令牛油受熱熔化。'},
+{t:'導熱體與隔熱',d:'金屬是優良導熱體；木、塑膠是不良導熱體，可用來隔熱。木墊能避免燙傷，因為它是不良導熱體。'},
+{t:'生熱方式',d:'用電生熱（微波爐）、摩擦生熱（搓手）、燃燒生熱（火爐）。電力推動電風扇，汽油推動汽車，煤氣用於氣體煮食爐。'},
+{t:'節約能源',d:'隨手關燈和關掉電器、關好雪櫃門、冷氣機調至攝氏25.5度、多乘公共交通。瓶蓋遇熱膨脹，所以把瓶蓋放到熱水中較容易打開。'}
+],
+questions:[
+{type:'mc',q:'尼龍風衣所用物料的主要來源是甚麼？',opts:['棉花','塑膠','石油','綿羊'],ans:2,explain:'尼龍和塑膠的主要原料來自石油。'},
+{type:'mc',q:'常用的能源主要來自甚麼？',opts:['陽光、風和水','天然氣、石油和煤','木材和紙張','食物和水'],ans:1,explain:'常用能源主要來自天然氣、石油和煤。'},
+{type:'mc',q:'香港主要用甚麼來發電？',opts:['煤','太陽能','風力','水力'],ans:0,explain:'香港主要用煤來發電。'},
+{type:'mc',q:'以下哪項是可再生能源？',opts:['煤','石油','太陽能','天然氣'],ans:2,explain:'太陽能是可再生能源。'},
+{type:'mc',q:'熱會怎樣傳遞？',opts:['由冷傳到熱','由熱傳到冷','由左傳到右','不會傳遞'],ans:1,explain:'熱會從較熱的部分傳到較冷的部分。'},
+{type:'mc',q:'金屬是哪一類導熱體？',opts:['優良導熱體','不良導熱體','不良隔熱體','絕緣體'],ans:0,explain:'金屬是優良導熱體。'},
+{type:'mc',q:'木墊能有效隔熱，因為它是甚麼？',opts:['優良導熱體','不良隔熱體','不良導熱體','金屬'],ans:2,explain:'木是不良導熱體，能有效隔熱。'},
+{type:'mc',q:'用微波爐烤焗食物是哪種生熱方式？',opts:['用電生熱','用摩擦生熱','用燃燒生熱','用陽光生熱'],ans:0,explain:'微波爐用電生熱。'},
+{type:'mc',q:'搓手取暖是哪種生熱方式？',opts:['用電生熱','用摩擦生熱','用燃燒生熱','用化學能生熱'],ans:1,explain:'搓手是摩擦生熱。'},
+{type:'mc',q:'牛油實驗中，哪一塊牛油會最先熔化？',opts:['牛油A','牛油B','牛油C','三塊同時熔化'],ans:2,explain:'牛油C最接近熱水，所以最先受熱熔化。'},
+{type:'mc',q:'為甚麼把瓶蓋放到熱水中會較容易打開？',opts:['瓶蓋遇熱膨脹','瓶蓋遇熱收縮','瓶蓋遇水變軟','瓶蓋遇熱變重'],ans:0,explain:'瓶蓋遇熱膨脹，所以較容易打開。'},
+{type:'tf',q:'熱會由較冷的部分傳到較熱的部分。',ans:false,explain:'熱由較熱傳到較冷。'},
+{type:'tf',q:'金屬是優良導熱體。',ans:true,explain:'金屬能迅速傳熱。'},
+{type:'tf',q:'木和塑膠都是不良導熱體。',ans:true,explain:'木和塑膠可作隔熱材料。'}
+]},
+u11:{
+id:'u11',num:'第十一單元',title:'疾病與健康',tag:'蚊媒疾病、環境衛生與遠離毒品',cls:'uc1',
+review:[
+{t:'蚊媒疾病',d:'登革熱和日本腦炎可由蚊子傳播給人類。預防方法：清除積水、滅蚊、穿長袖衣服、使用蚊怕水。'},
+{t:'環境衛生',d:'食物環境衞生署負責滅蚊、滅鼠和處理垃圾。建立理想的居住環境是政府和居民的共同責任。'},
+{t:'遠離毒品',d:'「太空油」是以電子煙吸食的毒品，將由政府修例列為危險藥物。我們要堅決拒絕毒品，保護自己。'}
+],
+questions:[
+{type:'mc',q:'登革熱和日本腦炎可由哪種昆蟲傳播給人類？',opts:['蚊子','蜜蜂','蝴蝶','螞蟻'],ans:0,explain:'登革熱和日本腦炎由蚊子傳播。'},
+{type:'mc',q:'哪個政府部門負責滅蚊和滅鼠？',opts:['教育局','食物環境衞生署','康樂及文化事務署','土木工程拓展署'],ans:1,explain:'食物環境衞生署負責滅蚊和滅鼠。'},
+{type:'mc',q:'以下哪項可以預防蚊傳疾病？',opts:['清除積水','多開冷氣','多曬太陽','把垃圾放在床邊'],ans:0,explain:'清除積水可以減少蚊子滋生。'},
+{type:'mc',q:'「太空油」是甚麼？',opts:['一種潤膚油','一種花生油','一種按摩油','以電子煙吸食的毒品'],ans:3,explain:'太空油是以電子煙吸食的毒品。'},
+{type:'mc',q:'面對毒品，我們應該怎樣做？',opts:['堅決拒絕','嘗試一次','隱瞞家人','跟朋友一起用'],ans:0,explain:'要堅決拒絕毒品。'},
+{type:'mc',q:'建立理想的居住環境是誰的責任？',opts:['只有政府','只有居民','政府和居民','只有清潔工人'],ans:2,explain:'政府和居民都有責任。'},
+{type:'tf',q:'登革熱可由蚊子傳播。',ans:true,explain:'登革熱是蚊媒疾病。'},
+{type:'tf',q:'太空油是安全的產品。',ans:false,explain:'太空油是毒品，有害健康。'},
+{type:'tf',q:'清除積水可以減少蚊子滋生。',ans:true,explain:'積水是蚊子滋生的地方。'}
+]},
+u12:{
+id:'u12',num:'第十二單元',title:'植物與山坡',tag:'根部抓緊泥土、空氣清新與綠化環境',cls:'uc6',
+review:[
+{t:'植物與泥土',d:'植物的根部可以抓緊泥土，防止山泥傾瀉。在斜坡種植植物可以穩固泥土。'},
+{t:'植物與空氣',d:'植物吸收二氧化碳、釋放氧氣，並可阻隔灰塵，令空氣變得清新。'},
+{t:'綠化環境',d:'栽種植物可以美化環境、綠化社區，令居住環境更舒適。'}
+],
+questions:[
+{type:'mc',q:'植物的哪部分可以幫助抓緊泥土，防止山泥傾瀉？',opts:['根','花','果實','種子'],ans:0,explain:'植物的根部可以抓緊泥土。'},
+{type:'mc',q:'在斜坡種植植物有甚麼好處？',opts:['防止山泥傾瀉','令泥土鬆散','減少氧氣','吸引垃圾'],ans:0,explain:'植物根部能穩固泥土，防止山泥傾瀉。'},
+{type:'mc',q:'為甚麼種植植物可以令空氣變得清新？',opts:['植物會製造灰塵','植物吸收二氧化碳、釋放氧氣，並阻隔灰塵','植物會吸收氧氣','植物會製造廢氣'],ans:1,explain:'植物吸收二氧化碳、釋放氧氣，並阻隔灰塵。'},
+{type:'mc',q:'以下哪項是綠化環境的方法？',opts:['栽種植物','亂拋垃圾','砍伐樹木','焚燒廢物'],ans:0,explain:'栽種植物可以綠化環境。'},
+{type:'tf',q:'植物的根部可以抓緊泥土。',ans:true,explain:'根部能固定植物和泥土。'},
+{type:'tf',q:'種植植物會令空氣變得更差。',ans:false,explain:'植物可以令空氣清新。'},
+{type:'tf',q:'山泥傾瀉與植物完全沒有關係。',ans:false,explain:'植物根部可以防止山泥傾瀉。'},
+{type:'tf',q:'植物可以美化環境。',ans:true,explain:'栽種植物可綠化及美化環境。'}
+]},
+quiz:{id:'quiz',num:'模擬小測',title:'常識小測驗',tag:'綜合十二個單元',cls:'ucm',questions:[]}
 };
 
 // EXAM PAPERS — adapted from the two P.3 first-term exam papers (all answers are tap-only)
@@ -612,6 +763,114 @@ sections:[
  {pre:'王醫生：「你發燒了，回家後要按時服藥和休息。」家文：「我只要按時服藥，不用休息，應該可以參加游泳班了。」',q:'家文這樣做會有甚麼後果？',opts:['即時康復','加重病情','加快康復'],ans:1,explain:'生病不休息會加重病情。'},
  {pre:'王醫生：「你發燒了，回家後要按時服藥和休息。」家文：「我只要按時服藥，不用休息，應該可以參加游泳班了。」',q:'家文如想改善病情，他應該怎樣做？',opts:['I 和 II','II 和 III','I、II 和 III'],ans:2,explain:'吃容易消化的食物、多休息、多喝開水都有助改善病情。'}
  ]}
+]},
+C:{
+id:'paperC',code:'C',cls:'pc',title:'第二段考模擬卷 C',tag:'2024-25 第二段考',
+sub:'小三常識科 · 第二段考 · 建議 45 分鐘',total:100,
+note:'根據青衣主恩小學 2024-25 年度第二段考卷改編，已移除姓名、班別和分數等個人資料。所有答案點選作答，不用打字。',
+sections:[
+{type:'wordbank',label:'一',title:'供詞填充題',per:2,
+ bank:['措施','高空','公共交通','天然氣','教育局','再造','閃電','暴雨','立法','冬季','發電廠','乾淨'],
+ items:[
+  {q:'把膠樽放進回收箱前，要先清洗，實踐____回收。',ans:'乾淨'},
+  {q:'當香港天文台發出紅色____警告信號時，表示香港廣泛地區受到大雨影響。',ans:'暴雨'},
+  {q:'當香港天文台發出八號或以上熱帶氣旋警告信號，香港____負責宣布所有幼稚園和小學停課一天。',ans:'教育局'},
+  {q:'香港____的天氣寒冷和乾燥。',ans:'冬季'},
+  {q:'現時的公共房屋不斷向____發展，越來越完善。',ans:'高空'},
+  {q:'政府應____管制噪音，令市民得到寧靜的居住環境。',ans:'立法'},
+  {q:'市民應經常留意天氣預報，預知惡劣的天氣，做好安全____。',ans:'措施'},
+  {q:'常用的能源主要來自____、石油和煤等地球資源。',ans:'天然氣'},
+  {q:'政府把回收得來的廢物____，成為有用的物料。',ans:'再造'},
+  {q:'我們應該多乘搭____工具，節約能源。',ans:'公共交通'}
+ ]},
+{type:'mc',label:'二',title:'選擇題',per:2,items:[
+ {q:'以下哪個儀器用作量度風速？',opts:['百葉箱','電子體溫計','氣溫計','風杯風速表'],ans:3,explain:'風杯風速表用來量度風速。'},
+ {q:'以下哪項是尼龍風衣所用物料的主要來源？',opts:['棉花','塑膠','石油','綿羊'],ans:2,explain:'尼龍和塑膠的主要原料來自石油。'},
+ {q:'以下哪種類型的房屋由政府興建？',opts:['私人屋苑','村屋','獨立屋','公共屋邨'],ans:3,explain:'公共屋邨由政府興建。'},
+ {q:'以下哪項是美化環境的方法？',opts:['栽種植物','減少回收箱數量','減少休憩地方','把垃圾棄置在後巷'],ans:0,explain:'栽種植物可以美化環境。'},
+ {q:'以下哪項不是「環保四用」的原則？',opts:['替代使用','不停使用','廢物利用','循環再用'],ans:1,explain:'環保四用包括減少使用、替代使用、循環再用、廢物利用。'}
+ ]},
+{type:'mc',label:'三',title:'新聞時事題',per:2,items:[
+ {q:'啟德體育園位於香港哪一區？',opts:['九龍城區','元朗區','屯門區','上水區'],ans:0,explain:'啟德體育園位於九龍城區。'},
+ {q:'以下哪項是以電子煙吸食的毒品，並將由政府修例列為危險藥物？',opts:['粟米油','花生油','按摩油','太空油'],ans:3,explain:'太空油是以電子煙吸食的毒品。'}
+ ]},
+{type:'match',label:'四',title:'配對題',per:2,groups:[
+ {title:'甲. 把以下政府部門與負責的工作配對。（6% @2%）',per:2,left:['土木工程拓展署','食物環境衞生署','康樂及文化事務署'],right:['滅蚊和滅鼠','簽發車輛牌照','維修斜坡','提供園藝設施和美化環境'],answers:[2,0,3]},
+ {title:'乙. 把以下公共屋邨和它的特色配對。（6% @2%）',per:2,left:['長宏邨','北角邨','石硤尾邨'],right:['樓高6至7層，單位內沒有廚房、廁所和浴室','樓高約11層，設有升降機，每戶均有獨立廚房和廁所','樓高超過30層，屋邨內設施有多層停車場、商場、球場等','樓高3層，大廈只設有信箱'],answers:[2,1,0]}
+ ]},
+{type:'order',label:'五',title:'排序題',marks:2,
+ intro:'把以下香港公共房屋發展的事件由最先至最後排列出來。（全對才給分）',
+ items:['政府興建6層以上的公共房屋，單位設有獨立廁所。','石硤尾木屋區發生大火，居民失去家園。','大量中國內地居民湧入香港，木屋數量增加。','政府開始興建徙置大廈，安置災民。'],
+ answer:[2,1,3,0]},
+{type:'mc',label:'六',title:'科學實驗題',per:2,items:[
+ {pre:'把三塊大小相同的牛油順序塗在鐵匙柄上，然後把鐵匙放進一杯熱水中。',q:'根據實驗，哪一塊牛油會最先熔化？',opts:['牛油A','牛油B','牛油C'],ans:2,explain:'牛油C最接近熱水，所以最先受熱熔化。'},
+ {pre:'把三塊大小相同的牛油順序塗在鐵匙柄上，然後把鐵匙放進一杯熱水中。',q:'熱水傳熱到鐵匙的柄上，為甚麼牛油會熔化？',opts:['牛油遇冷','牛油受熱','牛油遇水'],ans:1,explain:'牛油受熱後熔化。'},
+ {pre:'把三塊大小相同的牛油順序塗在鐵匙柄上，然後把鐵匙放進一杯熱水中。',q:'這個實驗結果說明了熱會從鐵匙較___的部分傳到較___的部分。',opts:['熱、冷','冷、熱','熱、熱','冷、冷'],ans:0,explain:'熱由較熱的部分傳到較冷的部分。'}
+ ]},
+{type:'mc',label:'七',title:'生活情境題',per:2,items:[
+ {pre:'四月十二日，氣溫是攝氏二十三度，相對濕度是百分之九十八。半小時後，地板仍然是濕漉漉的。',q:'以上情境發生在哪個季節？',opts:['春季','秋季','冬季'],ans:0,explain:'潮濕多霧是春季的天氣特徵。'},
+ {pre:'四月十二日，氣溫是攝氏二十三度，相對濕度是百分之九十八。半小時後，地板仍然是濕漉漉的。',q:'為甚麼地板過了半小時後還未乾透？',opts:['氣溫太低','氣溫太高','天氣太潮濕'],ans:2,explain:'相對濕度百分之九十八，天氣太潮濕，地板不易乾。'},
+ {pre:'餐廳裏，服務員用手托着鐵板餐的木墊。',q:'服務員為甚麼用手托着鐵板餐的木墊？有甚麼好處？',opts:['避免燙傷','避免弄污食物','保存食物溫度'],ans:0,explain:'木墊能隔熱，避免燙傷。'},
+ {pre:'餐廳裏，服務員用手托着鐵板餐的木墊。',q:'為甚麼木墊能有效隔熱？',opts:['是優良導熱體','是不良隔熱體','是不良導熱體'],ans:2,explain:'木是不良導熱體，所以能隔熱。'}
+ ]},
+{type:'match',label:'八',title:'看圖分類題',per:2,groups:[
+ {title:'甲. 把以下圖片與產生熱的方式配對。（6% @2%）',per:2,left:['用電生熱','用摩擦生熱','用燃燒生熱'],right:['用微波爐烤焗食物（A）','火爐旁取暖（B）','搓手取暖（C）'],answers:[0,2,1]},
+ {title:'乙. 把以下圖片與它所需的能源配對。（6% @2%）',per:2,left:['電力','汽油','煤氣'],right:['燃油推動汽車（A）','氣體煮食爐（B）','電風扇（C）'],answers:[2,0,1]}
+ ]},
+{type:'mc',label:'九',title:'簡答題（點選答案）',per:2,items:[
+ {q:'香港天文台運用哪種儀器來量度雨量？',opts:['雨量器','風杯風速表','濕度計','百葉箱'],ans:0,explain:'雨量器用來量度雨量。'},
+ {q:'在香港，哪個季節經常出現颱風？',opts:['春季','夏季','秋季','冬季'],ans:1,explain:'夏季經常出現颱風。'},
+ {q:'現時香港共有多少個堆填區？',opts:['1個','2個','3個','4個'],ans:2,explain:'現時香港有3個堆填區。'},
+ {q:'登革熱和日本腦炎可由哪種昆蟲傳播給人類？',opts:['蚊子','蜜蜂','蝴蝶','螞蟻'],ans:0,explain:'蚊子會傳播登革熱和日本腦炎。'},
+ {q:'植物的哪部份可幫助抓緊泥土，防止山泥傾瀉？',opts:['根部','花','果實','種子'],ans:0,explain:'植物的根部可以抓緊泥土。'},
+ {q:'以下哪項是即棄產品？',opts:['膠樽','毛巾','不鏽鋼水壺','雨傘'],ans:0,explain:'膠樽是即棄產品。'},
+ {q:'以下哪項是即棄產品？',opts:['紙巾','手帕','布袋','玻璃杯'],ans:0,explain:'紙巾是即棄產品。'}
+ ]},
+{type:'mc',label:'十',title:'問答題（點選答案）',per:2,items:[
+ {q:'當我們開不到瓶蓋時，為甚麼把瓶蓋放到熱水中便可開到瓶蓋？',opts:['因為瓶蓋遇熱膨脹','因為瓶蓋遇冷收縮','因為瓶蓋遇水變軟','因為瓶蓋變重'],ans:0,explain:'瓶蓋遇熱膨脹，所以較容易打開。'},
+ {q:'當香港天文台發出熱帶氣旋警告時，我們應該怎樣做？',opts:['做好安全措施，留在安全地方','到海邊觀浪','照常出海','打開所有窗戶'],ans:0,explain:'應做好安全措施，留在安全地方。'},
+ {q:'我們可以利用甚麼方法弄乾衣服來適應潮濕天氣？',opts:['使用乾衣機或抽濕機','把衣服放在浴室','關閉所有門窗','把衣服藏在櫃內'],ans:0,explain:'乾衣機或抽濕機可弄乾衣服。'},
+ {q:'為甚麼我們種植植物可以令空氣變得清新？',opts:['植物吸收二氧化碳、釋放氧氣','植物吸收氧氣','植物製造廢氣','植物製造灰塵'],ans:0,explain:'植物吸收二氧化碳、釋放氧氣，令空氣清新。'},
+ {q:'我們不加節制地開採化石燃料，會帶來甚麼問題？',opts:['空氣污染、化石燃料耗盡','空氣更清新','能源無限','氣溫下降'],ans:0,explain:'開採和使用化石燃料會造成空氣污染，資源也會耗盡。'},
+ {q:'以堆填方式處理廢物對附近居民帶來甚麼影響？',opts:['臭味、噪音和蚊蟲','空氣更清新','增加休憩空間','令樓價上升'],ans:0,explain:'堆填區會帶來臭味、噪音、蚊蟲和塵埃。'}
+ ]}
+]},
+D:{
+id:'paperD',code:'D',cls:'pd',title:'進展性評估（四）模擬卷 D',tag:'評估四',
+sub:'小三常識科 · 進展性評估（四）· 50分 · 20分鐘',total:50,
+note:'根據青衣主恩小學 2024-25 年度進展性評估（四）改編，範圍為第五冊第1-4課；已移除個人資料。',
+sections:[
+{type:'wordbank',label:'一',title:'供詞填充題',per:2,
+ bank:['煤','回收箱','登革熱','太陽能','居住環境','分解','心臟病','固體','堆填','灰塵'],
+ items:[
+  {q:'香港目前主要以____的方式來處理廢物。',ans:'堆填'},
+  {q:'膠袋、發泡膠等需要長時間____，對環境造成嚴重破壞。',ans:'分解'},
+  {q:'香港主要用____來發電。',ans:'煤'},
+  {q:'我們應該把膠樽清洗乾淨後，才放進____。',ans:'回收箱'},
+  {q:'鋁罐和玻璃樽是常見的____廢物。',ans:'固體'},
+  {q:'植物可以阻隔____，令空氣變得清新。',ans:'灰塵'},
+  {q:'____和日本腦炎可經由蚊子傳播給人類。',ans:'登革熱'},
+  {q:'建立理想的____是政府和居民的共同責任。',ans:'居住環境'}
+ ]},
+{type:'order',label:'二',title:'排序題',marks:4,
+ intro:'把以下公共屋邨落成的年代排序，由最早至最遲排列。（全對才給分）',
+ items:['長康邨','天耀邨','北角邨','石硤尾邨'],
+ answer:[3,2,0,1]},
+{type:'match',label:'三',title:'配對題',per:2,groups:[
+ {title:'甲. 把以下的房屋類型和特色配對。（8% @2%）',per:2,left:['公共屋邨','私人屋苑','村屋','唐樓'],right:['私人地產商興建，較多使用智能化管理，樓高達三十層','位於新界區，樓高最多三層','大廈興建在草原上','政府興建，早期房屋沒有獨立廁所','私人興建，樓高約六層，沒有升降機'],answers:[3,0,1,4]},
+ {title:'乙. 把「環保四用」和它的日常實踐方法配對。（8% @2%）',per:2,left:['循環再用','替代使用','減少使用','廢物利用'],right:['用廢棄膠樽製成錢箱','不使用飲管喝可樂','把舊報紙處理後造成再造紙張','大量使用發泡膠飯盒','以手帕代替紙巾抹手'],answers:[2,4,1,0]}
+ ]},
+{type:'mc',label:'四',title:'問答題（點選答案）',per:2,items:[
+ {q:'為甚麼在斜坡種植植物可以防止山泥傾瀉？',opts:['植物的根部可以抓緊泥土','植物可以吸收陽光','植物可以開花','植物可以阻擋風'],ans:0,explain:'植物的根部可以抓緊泥土，防止山泥傾瀉。'}
+ ]},
+{type:'mc',label:'五',title:'選擇題',per:2,items:[
+ {q:'以下哪一項是第一代公共房屋美荷樓的特色？',opts:['樓高40層以上','設有室內街市','居民共用浴室和廁所','設有升降機'],ans:2,explain:'美荷樓的居民共用浴室和廁所。'},
+ {q:'以下哪項是一般唐樓的設施？',opts:['郵箱','泳池','會所','停車場'],ans:0,explain:'一般唐樓設有信箱。'},
+ {q:'以下哪一項是土木工程拓展署的工作？',opts:['維修斜坡','園藝和美化環境','處理垃圾','滅蚊和滅鼠'],ans:0,explain:'土木工程拓展署負責維修斜坡。'},
+ {q:'石硤尾木屋區大火在哪年發生？',opts:['1983年','1953年','1973年','1963年'],ans:1,explain:'石硤尾木屋區大火在1953年發生。'},
+ {q:'以下哪一項可以節約能源？',opts:['離家後不關掉電視機','使用雪櫃後沒有把門關上','離開房間後沒有關掉電燈','冷氣機溫度調至攝氏25.5度'],ans:3,explain:'冷氣機調至25.5度可以節約能源。'},
+ {q:'以下哪些是支持環保的具體行動？①減少使用即棄產品 ②自備購物袋 ③不選購過度包裝的產品',opts:['①和②','①和③','②和③','①、②和③'],ans:3,explain:'三項都是支持環保的行動。'}
+ ]}
 ]}
 };
 
@@ -657,16 +916,14 @@ function quickName(which,name){
   var el=document.getElementById('name'+which);
   if(el){el.value=name;saveNames();}
 }
-function maxStars(){return 15}
+function maxStars(){return 27}
 function paperStarsHTML(pid){
   var got=S.stars[pid]||0;var h='';
   for(var i=0;i<3;i++)h+='<span class="'+(i<got?'got':'off')+'">★</span>';
   return h;
 }
-
-function renderHome(){
-  var g=document.getElementById('unitGrid');var h='';
-  var keys=['u1','u2','u3','u4','u5','u6','quiz'];
+function renderUnitGrid(elId,keys){
+  var g=document.getElementById(elId);if(!g)return;var h='';
   keys.forEach(function(k){
     var u=DATA[k];
     var got=S.stars[k]||0;
@@ -680,16 +937,24 @@ function renderHome(){
     h+='</div>';
   });
   g.innerHTML=h;
-  var pg=document.getElementById('paperGrid');var ph='';
-  ['A','B'].forEach(function(k){
+}
+function renderPaperGrid(elId,keys){
+  var pg=document.getElementById(elId);if(!pg)return;var ph='';
+  keys.forEach(function(k){
     var p=PAPERS[k];var best=S.stars[p.id]||0;
     ph+='<div class="paper-card '+p.cls+'" onclick="enterPaper(\''+k+'\')">';
     ph+='<span class="p-tag">'+p.tag+'</span><h3>'+p.title+'</h3>';
-    ph+='<div class="p-meta">'+p.sub+'<br>'+(k==='A'?'8節 · 100分':'9節 · 90分')+' · 最佳成績：'+(best?best+' / 3 星':'未挑戰')+'</div>';
+    ph+='<div class="p-meta">'+p.sub+'<br>'+p.sections.length+'節 · '+p.total+'分 · 最佳成績：'+(best?best+' / 3 星':'未挑戰')+'</div>';
     ph+='<div class="p-stars">'+paperStarsHTML(p.id)+'</div>';
     ph+='</div>';
   });
   pg.innerHTML=ph;
+}
+function renderHome(){
+  renderUnitGrid('newUnitGrid',['u7','u8','u9','u10','u11','u12']);
+  renderPaperGrid('newPaperGrid',['C','D']);
+  renderUnitGrid('unitGrid',['u1','u2','u3','u4','u5','u6','quiz']);
+  renderPaperGrid('paperGrid',['A','B']);
   document.getElementById('totalStars').textContent=totalStars();
   document.getElementById('maxStars').textContent=maxStars();
 }
@@ -699,7 +964,7 @@ function enterUnit(k){
   if(k==='quiz'){
     // Build quiz from random questions across all units
     var pool=[];
-    ['u1','u2','u3','u4','u5','u6'].forEach(function(uk){
+    ['u1','u2','u3','u4','u5','u6','u7','u8','u9','u10','u11','u12'].forEach(function(uk){
       DATA[uk].questions.forEach(function(q){pool.push(q)});
     });
     shuffle(pool);
@@ -856,7 +1121,7 @@ function showResult(){
 // STARS TABLE
 function showStars(){
   showScreen('stars');
-  var keys=['u1','u2','u3','u4','u5','u6','quiz'];
+  var keys=['u1','u2','u3','u4','u5','u6','u7','u8','u9','u10','u11','u12','quiz'];
   var h='<tr><th>項目</th><th>星星</th><th>狀態</th></tr>';
   var total=0;
   keys.forEach(function(k){
@@ -865,13 +1130,13 @@ function showStars(){
     var st='';for(var i=0;i<mx;i++)st+='<span class="'+(i<got?'got':'no')+'">★</span>';
     h+='<tr><td>'+u.title+'</td><td>'+st+'</td><td>'+(got>=mx?'已完成':'未完成')+'</td></tr>';
   });
-  ['A','B'].forEach(function(k){
+  ['A','B','C','D'].forEach(function(k){
     var p=PAPERS[k];var got=S.stars[p.id]||0;total+=got;
     h+='<tr><td>'+p.title+'</td><td>'+paperStarsHTML(p.id)+'</td><td>'+(got>=3?'已完成':got>0?'最佳 '+got+' 星':'未挑戰')+'</td></tr>';
   });
   document.getElementById('starTable').innerHTML=h;
   var mx=maxStars();
-  var reward=total>=mx?'🏆 全部完成！你是常識小天才！':total>=11?'🌟 很棒！快要全部完成了！':total>=6?'👍 不錯的成績！繼續加油！':'💪 多練習，你會越來越好的！';
+  var reward=total>=mx?'🏆 全部完成！你是常識小天才！':total>=Math.round(mx*0.75)?'🌟 很棒！快要全部完成了！':total>=Math.round(mx*0.4)?'👍 不錯的成績！繼續加油！':'💪 多練習，你會越來越好的！';
   document.getElementById('rewardBox').innerHTML='星星總數：'+total+' / '+mx+'<br>'+reward;
 }
 
@@ -881,6 +1146,7 @@ function sectionMarks(s){
   if(s.type==='match'){var t=0;s.groups.forEach(function(g){t+=g.left.length*(g.per||s.per)});return t}
   if(s.type==='classify'){var t2=0;s.groups.forEach(function(g){t2+=g.items.length*(g.per||s.per)});return t2}
   if(s.type==='venn'){return s.statements.length*s.per}
+  if(s.type==='order'){return s.marks||s.per||0}
   return (s.items?s.items.length*s.per:0);
 }
 function enterPaper(k){
@@ -918,6 +1184,7 @@ function renderExam(){
   else if(s.type==='match')renderMatch();
   else if(s.type==='classify')renderClassify();
   else if(s.type==='venn')renderVenn();
+  else if(s.type==='order')renderOrder();
 }
 function renderExamMC(){
   var s=curSec(),q=s.items[E.item];
@@ -1190,6 +1457,47 @@ function examSubmitVenn(){
   b.checked=true;b.msg='本節得分：'+mk+' / '+sectionMarks(s)+'%';
   sndWin();renderVenn();
 }
+// --- ordering ---
+function renderOrder(){
+  if(!E.board)E.board={seq:[],checked:false,msg:''};
+  var s=curSec(),b=E.board;
+  var h=examHeader()+'<div class="card"><div class="hint">'+esc(s.intro||'')+'<br>點選項目，依先後次序排列；點已選的項目可取消。</div>';
+  h+='<div class="hint">你的次序：</div><div class="order-seq">';
+  if(b.seq.length===0)h+='<span style="color:#7a7fae;font-weight:700">未選擇</span>';
+  b.seq.forEach(function(idx,pos){
+    var cls='ord-chip';
+    if(b.checked)cls+=(pos<s.answer.length&&idx===s.answer[pos]?' ok':' no');
+    h+='<button class="'+cls+'" '+(b.checked?'disabled':'')+' onclick="orderRemove('+pos+')"><span class="ord-num">'+(pos+1)+'</span>'+String.fromCharCode(65+idx)+'. '+esc(s.items[idx])+'</button>';
+  });
+  h+='</div>';
+  var remaining=[];
+  s.items.forEach(function(t,i){if(b.seq.indexOf(i)<0)remaining.push(i)});
+  if(remaining.length){
+    h+='<div class="hint">未選擇的項目：</div><div class="ord-pool">';
+    remaining.forEach(function(i){h+='<button class="ord-chip" '+(b.checked?'disabled':'')+' onclick="orderAdd('+i+')"><b>'+String.fromCharCode(65+i)+'.</b> '+esc(s.items[i])+'</button>';});
+    h+='</div>';
+  }
+  if(b.checked)h+='<div class="hintline">正確次序：'+s.answer.map(function(i){return String.fromCharCode(65+i)}).join(' → ')+'</div>';
+  if(b.msg)h+='<div class="hintline">'+esc(b.msg)+'</div>';
+  if(b.checked)h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examNextSection()">'+(E.sec+1>=E.paper.sections.length?'查看成績 →':'下一節 →')+'</button></div>';
+  else h+='<div class="exam-actions"><button class="btn btn-primary" onclick="examSubmitOrder()">提交本節</button><button class="btn btn-ghost" onclick="orderClear()">清除</button></div>';
+  h+='</div>';
+  document.getElementById('screen-exam').innerHTML=h;
+}
+function orderAdd(i){var b=E.board;if(b.checked||b.seq.indexOf(i)>=0)return;b.seq.push(i);b.msg='';renderOrder();}
+function orderRemove(pos){var b=E.board;if(b.checked)return;b.seq.splice(pos,1);b.msg='';renderOrder();}
+function orderClear(){var b=E.board;if(b.checked)return;b.seq=[];b.msg='';renderOrder();}
+function examSubmitOrder(){
+  var s=curSec(),b=E.board;
+  if(b.seq.length<s.items.length){b.msg='請把全部 '+s.items.length+' 項排列好。';renderOrder();return}
+  var ok=b.seq.join(',')===s.answer.join(',');
+  var mk=ok?(s.marks||s.per||0):0;
+  E.earned+=mk;E.secEarned[E.sec]=(E.secEarned[E.sec]||0)+mk;
+  if(!ok)E.wrong.push({type:'order',items:s.items.slice(),answer:s.answer.slice()});
+  b.checked=true;b.msg='本節得分：'+mk+' / '+sectionMarks(s)+'%';
+  if(ok)sndWin();else sndWrong();
+  renderOrder();
+}
 // --- exam result ---
 function wrongHTML(w){
   var h='<div class="wrong-item">';
@@ -1198,6 +1506,7 @@ function wrongHTML(w){
   else if(w.type==='match')h+='<b>'+esc(w.left)+' 對應？</b><br>正確答案：'+esc(w.right[w.ans]);
   else if(w.type==='cls')h+='<b>'+esc(w.item)+' 屬於哪一類？</b><br>正確答案：'+esc(w.cats[w.ans]);
   else if(w.type==='venn')h+='<b>'+esc(w.statement)+'</b><br>正確答案：'+esc(w.labels[w.ans]);
+  else if(w.type==='order')h+='<b>正確的先後次序：</b><br>'+w.answer.map(function(i){return String.fromCharCode(65+i)+'. '+esc(w.items[i])}).join('<br>');
   h+='</div>';return h;
 }
 function showExamResult(){
@@ -1240,6 +1549,17 @@ function retryWrong(){
     else if(w.type==='match'){var o2=buildOptions(w.right[w.ans],w.right);qs.push({q:w.left+' 對應哪一項？',opts:o2.opts,ans:o2.ans,explain:'正確答案：'+w.right[w.ans]});}
     else if(w.type==='cls'){var o3=buildOptions(w.cats[w.ans],w.cats);qs.push({q:w.item+' 屬於哪一類？',opts:o3.opts,ans:o3.ans,explain:'正確答案：'+w.cats[w.ans]});}
     else if(w.type==='venn'){var o4=buildOptions(w.labels[w.ans],w.labels);qs.push({q:w.statement+' 屬於哪個區域？',opts:o4.opts,ans:o4.ans,explain:'正確答案：'+w.labels[w.ans]});}
+    else if(w.type==='order'){
+      var correct=w.answer.map(function(i){return String.fromCharCode(65+i)}).join(' → ');
+      var opts=[correct],guard=0;
+      while(opts.length<4&&guard++<60){
+        var perm=shuffle(w.items.map(function(_,i){return i}));
+        var lab=perm.map(function(i){return String.fromCharCode(65+i)}).join(' → ');
+        if(opts.indexOf(lab)<0)opts.push(lab);
+      }
+      shuffle(opts);
+      qs.push({q:'正確的先後次序是？（'+w.items.map(function(t,i){return String.fromCharCode(65+i)+'. '+t}).join('；')+'）',opts:opts,ans:opts.indexOf(correct),explain:'正確次序：'+correct});
+    }
   });
   E.retry=qs;E.retryIdx=0;E.retryAnsDone=false;
   showScreen('exam');renderRetry();
