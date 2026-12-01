@@ -27,7 +27,7 @@ to type Chinese.
 ## How to play
 
 1. Open `index.html` in any modern browser, or visit
-   <https://abcky2026-afk.github.io/p3-general-studies-game/>.
+   <https://kennethgame2021-hub.github.io/p3-general-studies-game/>.
 2. Enter the password (ask a parent).
 3. Pick a unit or an exam paper. Read the review cards, then answer.
 4. Stars are saved in the browser with `localStorage`.
